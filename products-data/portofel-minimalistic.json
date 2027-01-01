@@ -48,5 +48,21 @@
       "orbit": "-15deg 64deg 0.5m",
       "target": "0m 0.042m 0m"
     }
+  },
+  "personalizare": {
+    "enabled": true,
+    "places": [
+      {
+        "image": "image/portofel-detaliu-fata.jpg",
+        "x": 455,
+        "y": 425,
+        "size": 62,
+        "max": 520,
+        "align": "center",
+        "angle": -15,
+        "lean": 25,
+        "tone": "dark"
+      }
+    ]
   }
 }

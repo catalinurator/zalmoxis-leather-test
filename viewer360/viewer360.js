@@ -169,7 +169,7 @@ function photoSpin(stage, rows, onProgress) {
 }
 
 // --- Varianta cu model 3D (fișier .glb, de exemplu o scanare făcută cu telefonul) ---
-function modelSpin(stage, cfg, title, color, onProgress) {
+function modelSpin(stage, cfg, title, color, text, onProgress) {
     const mv = document.createElement("model-viewer");
     const attrs = {
         alt: title, "camera-controls": "", "touch-action": "none", "interaction-prompt": "none",
@@ -197,9 +197,48 @@ function modelSpin(stage, cfg, title, color, onProgress) {
             pbr.setBaseColorFactor([...next.map((c) => Math.min(1, c * k)), old[3]]);
         }
     };
+    // Pe coperta portmoneului auto apare textul scris de client.
+    const press = async (text) => {
+        const pbr = mv.model.materials.find((m) => m.name === "leather-f")?.pbrMetallicRoughness, info = pbr?.baseColorTexture;
+        if (!info?.texture) return;
+        const W = 1024, H = 1588, url = await info.texture.source.createThumbnail(W, H);
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        URL.revokeObjectURL(url);
+        const tex = mv.createCanvasTexture(), cv = tex.source.element, c = cv.getContext("2d");
+        cv.width = W; cv.height = H;
+        c.drawImage(img, 0, 0, W, H);
+        try { c.letterSpacing = "5px"; } catch (e) { /* browser mai vechi */ }
+        c.textAlign = "right";
+        let size = 68;
+        do { c.font = `600 ${size}px Montserrat, Arial, sans-serif`; size -= 2; } while (c.measureText(text).width > 760 && size > 20);
+        // pe pielea neagră literele întunecate nu s-ar vedea, așa că prind ele lumina
+        const factor = pbr.baseColorFactor, black = Math.max(...factor.slice(0, 3)) < 0.12;
+        if (black) { // textura se închide de 4 ori, culoarea se deschide de 4 ori: pielea arată la fel, dar literele pot fi mai luminoase
+            c.globalCompositeOperation = "multiply";
+            c.fillStyle = "rgb(136,136,136)";
+            c.fillRect(0, 0, W, H);
+            c.globalCompositeOperation = "source-over";
+            pbr.setBaseColorFactor([...factor.slice(0, 3).map((f) => f * 4), factor[3]]);
+        }
+        const layers = black
+            ? [[2.5, 2.5, "#fff"], [-2, -2, "#000"], [0, 0, "rgba(190,190,190,.9)"]]
+            : [[2.5, 2.5, "rgba(255,255,255,.75)"], [-2, -2, "rgba(0,0,0,.8)"], [0, 0, "rgba(35,35,35,.85)"]];
+        for (const [dx, dy, color] of layers) {
+            c.fillStyle = color;
+            c.fillText(text, 924 + dx, 168 + dy);
+        }
+        tex.source.update();
+        info.setTexture(tex);
+    };
     mv.addEventListener("progress", (e) => onProgress(e.detail.totalProgress));
     const ready = new Promise((resolve, reject) => {
-        mv.addEventListener("load", () => { paint(color); resolve(); });
+        mv.addEventListener("load", async () => {
+            paint(color);
+            if (cfg.engrave && text) await press(text).catch((e) => console.warn("viewer360: textul nu apare pe model", e));
+            resolve();
+        });
         mv.addEventListener("error", (e) => reject(e.detail?.sourceError || new Error("Modelul 3D nu s-a încărcat")));
         import("./vendor/model-viewer.min.js").then(() => { mv.src = asset(cfg.model); stage.append(mv); }, reject);
     });
@@ -308,7 +347,7 @@ function openViewer(cfg, state) {
     status.textContent = t.loading;
     let shown = false;
     const progress = (p) => { if (!shown) status.textContent = `${t.loading} ${Math.round(p * 100)}%`; };
-    const view = cfg.rows ? photoSpin(stage, cfg.rows, progress) : modelSpin(stage, cfg, title, state.color, progress);
+    const view = cfg.rows ? photoSpin(stage, cfg.rows, progress) : modelSpin(stage, cfg, title, state.color, state.text, progress);
     view.ready.then(
         () => {
             shown = true; status.textContent = "";
@@ -360,7 +399,7 @@ function readConfig(raw) {
     if (frames.length) console.warn(`viewer360: sunt doar ${frames.length} poze; trebuie cel puțin ${MIN_FRAMES}.`);
     if (!raw.model) return null;
     // Unele culori pot avea modelul lor, făcut din fotografia ei.
-    return { model: raw.model, sample, base: raw.base, orbit: raw.orbit, open: raw.open, models: list(raw.models, true) };
+    return { model: raw.model, sample, base: raw.base, orbit: raw.orbit, open: raw.open, engrave: raw.engrave === true, models: list(raw.models, true) };
 }
 
 async function mount(slot) {
@@ -370,7 +409,8 @@ async function mount(slot) {
     const cfg = readConfig(data.view360);
     if (!cfg) return;
 
-    const state = { color: null, index: 0 };
+    const state = { color: null, index: 0, text: "" };
+    window.addEventListener("zalmoxis:text", (e) => { state.text = e.detail?.text || ""; });
     window.addEventListener("zalmoxis:color", (e) => { state.color = e.detail?.hex || null; state.index = e.detail?.index ?? 0; });
 
     const btn = document.createElement("button");

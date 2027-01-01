@@ -27,6 +27,8 @@ Un produs fără material nu arată butonul.
   Obligatoriu pentru orice model care nu este o scanare a produsului.
 - `base`: culoarea modelului; celelalte culori din pagină îl recolorează pornind de la ea.
 - `models`: model separat pentru o culoare (`color` = numele din `colors`).
+- `engrave: true`: doar pentru portmoneul auto; textul scris de client apare pe copertă
+  (evenimentul `zalmoxis:text`, `detail.text`).
 - `orbit`: unghiul de pornire, de exemplu `-30deg 75deg 105%`.
 
 Poze recomandate: JPG, circa 1200 px pe latura mare, sub 200 KB fiecare.

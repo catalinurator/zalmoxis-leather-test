@@ -48,6 +48,31 @@ collections:
           - { label: "Nume culoare (EN)", name: "name_en", widget: "string", required: false }
           - { label: "Nuanța butonului", name: "hex", widget: "color", required: false }
           - { label: "Imagine pentru această culoare", name: "image", widget: "image", required: false }
+      - label: "Personalizare (inițiale sau nume presate în piele)"
+        name: "personalizare"
+        widget: "object"
+        collapsed: true
+        required: false
+        hint: "Câte litere sunt gratuite și cât costă textul mai lung se schimbă din „Setări și recenzii”."
+        fields:
+          - { label: "Produsul se poate personaliza", name: "enabled", widget: "boolean", default: false, required: false }
+          - label: "Unde apare textul în previzualizare"
+            name: "places"
+            widget: "list"
+            required: false
+            hint: "Pozițiile sunt în pixeli, măsurate pe fotografia originală."
+            fields:
+              - { label: "Fotografie", name: "image", widget: "image" }
+              - { label: "Aceeași fotografie, fără alt text pe piele", name: "blank", widget: "image", required: false }
+              - { label: "Arată fotografia doar când clientul scrie un text", name: "onlyText", widget: "boolean", default: false, required: false }
+              - { label: "Poziție orizontală", name: "x", widget: "number", value_type: "float" }
+              - { label: "Poziție verticală", name: "y", widget: "number", value_type: "float" }
+              - { label: "Mărimea literelor", name: "size", widget: "number", value_type: "float" }
+              - { label: "Lățimea maximă a textului", name: "max", widget: "number", value_type: "float", required: false }
+              - { label: "Aliniere", name: "align", widget: "select", default: "center", options: [{ label: "Centru", value: "center" }, { label: "Dreapta", value: "right" }, { label: "Stânga", value: "left" }] }
+              - { label: "Înclinare (grade)", name: "angle", widget: "number", value_type: "float", required: false }
+              - { label: "Perspectivă (grade)", name: "lean", widget: "number", value_type: "float", required: false }
+              - { label: "Culoarea pielii din poză", name: "tone", widget: "select", default: "dark", options: [{ label: "Închisă", value: "dark" }, { label: "Deschisă", value: "light" }] }
       - label: "Vizualizare 3D / 360°"
         name: "view360"
         widget: "object"
@@ -60,6 +85,7 @@ collections:
           - { label: "Model 3D (fișier .glb)", name: "model", widget: "file", required: false }
           - { label: "Este o ilustrație 3D făcută după poză (afișează nota explicativă)", name: "sample", widget: "boolean", default: false, required: false }
           - { label: "Culoarea modelului 3D", name: "base", widget: "string", required: false, hint: "Cod de culoare, de exemplu #b17540. Doar pentru ilustrații." }
+          - { label: "Arată textul clientului pe modelul 3D (doar portmoneul auto)", name: "engrave", widget: "boolean", default: false, required: false }
           - { label: "Unghiul de pornire", name: "orbit", widget: "string", required: false, hint: "Exemplu: -30deg 75deg 105%" }
           - label: "Cum se vede modelul când e deschis"
             name: "open"
@@ -118,3 +144,64 @@ collections:
               - { label: "Varianta (RO)", name: "name", widget: "string", hint: "Exemplu: 110 cm" }
               - { label: "Varianta (EN)", name: "name_en", widget: "string", required: false }
               - { label: "Preț", name: "price", widget: "string", required: false, hint: "Exemplu: 570 MDL. Gol = prețul de bază." }
+
+  - name: "site"
+    label: "Setări și recenzii"
+    files:
+      - name: "setari"
+        label: "Setări: numere, personalizare, termene"
+        file: "site-data/setari.json"
+        format: "json"
+        fields:
+          - { label: "Număr WhatsApp", name: "whatsapp", widget: "string", required: false, hint: "Exemplu: 069123456. Gol = butonul nu apare." }
+          - { label: "Număr Viber", name: "viber", widget: "string", required: false, hint: "Exemplu: 069123456. Gol = butonul nu apare." }
+          - { label: "Cont Instagram", name: "instagram", widget: "string", required: false, hint: "Fără @. Gol = butonul nu apare." }
+          - label: "Prețul personalizării"
+            name: "personalizare"
+            widget: "object"
+            fields:
+              - { label: "Câte litere sunt gratuite", name: "gratis", widget: "number", value_type: "int", min: 0 }
+              - { label: "Prețul pentru un text mai lung", name: "taxa", widget: "string", hint: "Exemplu: 50 MDL. Pentru totul gratuit, pune un număr mare de litere gratuite." }
+              - { label: "Lungimea maximă a textului", name: "maxim", widget: "number", value_type: "int", min: 1 }
+          - label: "Termene și garanție"
+            name: "termene"
+            widget: "object"
+            hint: "Apar pe paginile de produs și la Întrebări frecvente."
+            fields:
+              - { label: "Livrare (RO)", name: "livrare", widget: "string" }
+              - { label: "Livrare (EN)", name: "livrare_en", widget: "string", required: false }
+              - { label: "Execuție pentru produse personalizate (RO)", name: "executie", widget: "string" }
+              - { label: "Execuție pentru produse personalizate (EN)", name: "executie_en", widget: "string", required: false }
+              - { label: "Retur (RO)", name: "retur", widget: "string" }
+              - { label: "Retur (EN)", name: "retur_en", widget: "string", required: false }
+              - { label: "Garanție (RO)", name: "garantie", widget: "string" }
+              - { label: "Garanție (EN)", name: "garantie_en", widget: "string", required: false }
+      - name: "recenzii"
+        label: "Recenzii de la clienți"
+        file: "site-data/recenzii.json"
+        format: "json"
+        fields:
+          - label: "Recenzii"
+            name: "items"
+            label_singular: "Recenzie"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}: {{fields.text}}"
+            hint: "Doar recenzii reale, publicate cu acordul clientului. Cât timp lista e goală, secțiunea nu apare pe site."
+            fields:
+              - { label: "Numele clientului", name: "name", widget: "string", hint: "Exemplu: Ion P." }
+              - { label: "Recenzia", name: "text", widget: "text" }
+              - { label: "Recenzia în engleză", name: "text_en", widget: "text", required: false }
+              - { label: "Nota (1-5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, required: false }
+              - { label: "Fotografie de la client", name: "photo", widget: "image", required: false }
+              - { label: "Data", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false }
+              - label: "Produsul"
+                name: "product"
+                widget: "select"
+                required: false
+                hint: "Gol = recenzia apare la toate produsele."
+                options:
+                  - { label: "Portmoneu auto", value: "portmoneu-masina" }
+                  - { label: "Portofel minimalist", value: "portofel-minimalistic" }
+                  - { label: "Curea", value: "curea-classic" }
+                  - { label: "Geantă", value: "geanta-vintage" }

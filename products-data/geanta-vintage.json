@@ -38,5 +38,20 @@
     "open": {
       "orbit": "-25deg 54deg 1.25m"
     }
+  },
+  "personalizare": {
+    "enabled": true,
+    "places": [
+      {
+        "image": "image/geanta1.jpg",
+        "x": 524,
+        "y": 470,
+        "size": 34,
+        "max": 290,
+        "align": "center",
+        "angle": 1,
+        "tone": "light"
+      }
+    ]
   }
 }

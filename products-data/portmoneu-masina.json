@@ -44,6 +44,32 @@
         "color": "Coniac",
         "model": "viewer360/modele/portmoneu-auto-coniac.glb"
       }
+    ],
+    "engrave": true
+  },
+  "personalizare": {
+    "enabled": true,
+    "places": [
+      {
+        "image": "image/portmoneu-masina-negru.jpg",
+        "blank": "image/portmoneu-masina-negru-neted.jpg",
+        "x": 686,
+        "y": 282,
+        "size": 39,
+        "max": 430,
+        "align": "right",
+        "tone": "dark"
+      },
+      {
+        "image": "image/portmoneu-detaliu-gravura.jpg",
+        "blank": "image/portmoneu-detaliu-gravura-neted.jpg",
+        "x": 666,
+        "y": 277,
+        "size": 89,
+        "max": 620,
+        "align": "right",
+        "tone": "dark"
+      }
     ]
   }
 }
