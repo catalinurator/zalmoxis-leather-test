@@ -391,6 +391,9 @@ dialog > p, .form > p { color: var(--muted); margin-top: 10px; }
 
 dialog.paste a:not(.btn) { color: var(--accent); text-underline-offset: 4px; }
 .ordertext { margin: 18px 0 0; padding: 16px; border: 1px solid var(--line); background: var(--soft); font: inherit; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.qr { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
+.qr div { flex: none; width: 148px; }
+.qr svg { display: block; width: 100%; height: auto; }
 .paste .row { margin-top: 18px; }
 .paste .row .btn { flex: 1 1 190px; }
 

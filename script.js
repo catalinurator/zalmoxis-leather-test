@@ -126,6 +126,7 @@
     const pasteDialog = dialog(`
         <h2></h2>
         <p class="how"></p>
+        <figure class="qr" hidden><div></div><figcaption></figcaption></figure>
         <pre class="ordertext" tabindex="0"></pre>
         <div class="row"><a class="btn accent" target="_blank" rel="noopener"></a><button type="button" class="btn line again"></button></div>
         <p class="else"></p>`, 'paste');
@@ -161,10 +162,22 @@
             item.link
         ].filter(Boolean).join('\n');
     }
+    const onComputer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+    /* Codul QR duce telefonul pe aceeași pagină, cu alegerile deja făcute. */
+    async function drawQr(box, name, item) {
+        const url = new URL(location.href);
+        url.hash = new URLSearchParams({ canal: name, ...item.state }).toString();
+        const { default: qrcode } = await import(new URL(base + 'vendor/qrcode.mjs', location.href).href);
+        const code = qrcode(0, 'M');
+        code.addData(url.href);
+        code.make();
+        box.innerHTML = code.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+    }
     function channel(name, item) {
         const q = encodeURIComponent(orderText(item));
         if (name === 'whatsapp') return settings.whatsapp && `https://wa.me/${intl(settings.whatsapp)}?text=${q}`;
-        if (name === 'viber') return settings.viber && `viber://chat?number=%2B${intl(settings.viber)}&draft=${q}`;
+        /* „draft” nu e documentat de Viber pentru numere personale; pe computer rămâne linkul simplu. */
+        if (name === 'viber') return settings.viber && `viber://chat?number=%2B${intl(settings.viber)}${onComputer() ? '' : `&draft=${q}`}`;
         return settings.instagram && `https://ig.me/m/${encodeURIComponent(settings.instagram)}`;
     }
     /* Copierea trebuie să se termine înainte să se deschidă aplicația, de aceea întâi varianta sincronă. */
@@ -197,10 +210,20 @@
         again.innerHTML = `<span>${t('Copiază din nou', 'Copy again')}</span>`;
         again.onclick = async () => { if (await copy(text)) again.firstChild.textContent = t('Copiat', 'Copied'); };
         $('.else', pasteDialog).innerHTML = viber
-            ? `${t('Nu se deschide? Scrie-ne la', "Doesn't open? Write to us at")} <a href="tel:+${intl(settings.viber)}">+${intl(settings.viber)}</a>.`
+            ? `${t('Numărul nostru de Viber:', 'Our Viber number:')} <a href="tel:+${intl(settings.viber)}">+${intl(settings.viber)}</a>.`
             : `${t('Nu se deschide conversația? Intră pe', "The chat doesn't open? Go to")} <a href="https://www.instagram.com/${encodeURIComponent(settings.instagram)}" target="_blank" rel="noopener">@${esc(settings.instagram)}</a> ${t('și apasă „Mesaj”.', 'and tap “Message”.')}`;
+        /* Pe computer browserul nu ne spune dacă aplicația lipsește, așa că arătăm de la început și calea prin telefon. */
+        const qr = $('.qr', pasteDialog), computer = onComputer();
+        qr.hidden = true;
+        if (computer) {
+            $('figcaption', qr).textContent = t(`Nu s-a deschis ${app}? Scanează codul cu telefonul. Comanda ta te așteaptă acolo, gata completată.`, `${app} didn't open? Scan the code with your phone. Your order will be there, already filled in.`);
+            drawQr($('div', qr), name, item).then(() => { qr.hidden = false; }).catch((err) => console.warn('Codul QR nu s-a încărcat:', err));
+        }
         if (!pasteDialog.open) pasteDialog.showModal();
-        $('.how', pasteDialog).textContent = await copying
+        const copied = await copying;
+        $('.how', pasteDialog).textContent = copied && computer && viber
+            ? t('Dacă ai Viber pe acest computer, conversația se deschide singură. Comanda este copiată: lipește-o acolo și trimite.', 'If you have Viber on this computer, the chat opens by itself. Your order is copied: paste it there and send.')
+            : copied
             ? viber
                 ? t('Comanda este copiată. Dacă nu apare singură în conversație, lipește-o și trimite.', "Your order is copied. If it isn't already in the chat, paste it and send.")
                 : t('Comanda este copiată. Lipește-o în conversație și trimite.', 'Your order is copied. Paste it into the chat and send.')
@@ -378,7 +401,7 @@
         let color = Math.max(0, colors.findIndex((c) => c.image === main));
 
         pageItem = () => ({
-            title: field(view, 'title'), titleRo: view.title, price: priceNow(), text, fee: fee(), link: location.href.split('#')[0],
+            title: field(view, 'title'), titleRo: view.title, price: priceNow(), text, fee: fee(), state: { c: color, v: variant, t: text }, link: location.href.split('#')[0],
             variant: variants[variant] ? field(variants[variant], 'name') : '', variantRo: variants[variant]?.name,
             color: colors[color] ? field(colors[color], 'name') : '', colorRo: colors[color]?.name
         });
@@ -513,6 +536,17 @@
         draw();
         onLang.push(draw);
 
+        /* Venit de pe computer prin codul QR: refacem alegerile și arătăm butoanele de comandă. */
+        const from = new URLSearchParams(location.hash.slice(1));
+        if (from.has('canal')) {
+            history.replaceState(null, '', location.pathname + location.search);
+            $('.row', sizes).children[from.get('v')]?.click();
+            $('.row', box).children[from.get('c')]?.click();
+            if (engrave && from.get('t')) { input.value = from.get('t'); input.dispatchEvent(new Event('input')); }
+            document.activeElement?.blur();
+            $('.buy', product).scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+
         const bar = $('.buybar');
         if (bar && 'IntersectionObserver' in window) {
             new IntersectionObserver(([en]) => bar.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0 || !en.isIntersecting && scrollY < 10)).observe($('.buy'));
@@ -614,6 +648,10 @@
     }
 
     setLang(lang);
+    if (!product && /^#canal=/.test(location.hash)) {
+        history.replaceState(null, '', location.pathname + location.search);
+        openChat();
+    }
     json('site-data/setari.json').then((data) => {
         settings = { ...settings, ...data, personalizare: { ...settings.personalizare, ...data.personalizare }, termene: { ...settings.termene, ...data.termene } };
         $$('.ways [data-via]').forEach((a) => { a.hidden = !settings[a.dataset.via]; });
