@@ -5,6 +5,10 @@
   "description": "Curea din piele naturală, lucrată manual pentru rezistență și stil minimalist.",
   "description_en": "Natural leather belt, made by hand for strength and a minimalist look.",
   "mainImage": "image/curea1.jpg",
+  "gallery": [
+    "image/curea-detaliu-catarama.jpg",
+    "image/curea-detaliu-cusatura.jpg"
+  ],
   "colors": [],
   "variantLabel": "Alege lungimea",
   "variantLabel_en": "Choose the length",
