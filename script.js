@@ -361,7 +361,7 @@
             [...thumbs.children].forEach((b, i) => b.setAttribute('aria-label', `${t('Fotografia', 'Photo')} ${i + 1}`));
             drawColors();
             const others = withRepeats(models).filter(({ item }) => (model ? item !== model : item.title !== data.title) && item.image).slice(0, 3);
-            related.closest('section').hidden = !others.length;
+            related.closest('section').hidden = !others.length || (others.length === 1 && others[0].item.image === main);
             renderCards(related, product.dataset.category, others);
         }
         draw();
