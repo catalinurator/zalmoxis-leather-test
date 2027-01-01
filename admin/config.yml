@@ -48,6 +48,38 @@ collections:
           - { label: "Nume culoare (EN)", name: "name_en", widget: "string", required: false }
           - { label: "Nuanța butonului", name: "hex", widget: "color", required: false }
           - { label: "Imagine pentru această culoare", name: "image", widget: "image", required: false }
+      - label: "Vizualizare 3D / 360°"
+        name: "view360"
+        widget: "object"
+        collapsed: true
+        required: false
+        hint: "Completează fie pozele, fie modelul 3D. Dacă rămâne gol, butonul 360° nu apare pe site."
+        fields:
+          - { label: "Poze de jur împrejur, în ordine (minim 12, ideal 24)", name: "frames", widget: "list", required: false, field: { label: "Poză", name: "image", widget: "image" } }
+          - { label: "Poze de sus, în aceeași ordine (opțional)", name: "framesTop", widget: "list", required: false, field: { label: "Poză", name: "image", widget: "image" } }
+          - { label: "Model 3D (fișier .glb)", name: "model", widget: "file", required: false }
+          - { label: "Este o ilustrație 3D făcută după poză (afișează nota explicativă)", name: "sample", widget: "boolean", default: false, required: false }
+          - { label: "Culoarea modelului 3D", name: "base", widget: "string", required: false, hint: "Cod de culoare, de exemplu #b17540. Doar pentru ilustrații." }
+          - { label: "Unghiul de pornire", name: "orbit", widget: "string", required: false, hint: "Exemplu: -30deg 75deg 105%" }
+          - label: "Cum se vede modelul când e deschis"
+            name: "open"
+            widget: "object"
+            collapsed: true
+            required: false
+            hint: "Doar pentru modelele care se deschid. Poate rămâne gol."
+            fields:
+              - { label: "Unghiul și distanța", name: "orbit", widget: "string", required: false, hint: "Exemplu: -25deg 52deg 1.4m" }
+              - { label: "Punctul privit", name: "target", widget: "string", required: false, hint: "Exemplu: 0m 0.03m 0m" }
+              - { label: "Păstrează umbra", name: "shadow", widget: "boolean", default: true, required: false }
+              - { label: "Textul butonului", name: "label", widget: "select", required: false, options: [{ label: "Deschide / Închide", value: "open" }, { label: "Desfășoară / Rulează", value: "roll" }] }
+          - label: "Model 3D separat pentru o anumită culoare"
+            name: "models"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nume culoare (RO)", name: "color", widget: "string", hint: "Exact ca la „Culori disponibile”" }
+              - { label: "Model 3D (fișier .glb)", name: "model", widget: "file" }
+              - { label: "Unghiul de pornire", name: "orbit", widget: "string", required: false }
 
   - name: "categories"
     label: "Pagini de categorie"

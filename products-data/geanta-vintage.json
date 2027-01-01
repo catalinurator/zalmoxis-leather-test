@@ -29,5 +29,14 @@
       "hex": "#c9915a",
       "image": "image/geanta1.jpg"
     }
-  ]
+  ],
+  "view360": {
+    "model": "viewer360/modele/rucsac.glb",
+    "sample": true,
+    "base": "#b17540",
+    "orbit": "-32deg 76deg 105%",
+    "open": {
+      "orbit": "-25deg 54deg 1.25m"
+    }
+  }
 }

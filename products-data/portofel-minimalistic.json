@@ -29,5 +29,24 @@
       "hex": "#b17540",
       "image": "image/portmoneu1.jpg"
     }
-  ]
+  ],
+  "view360": {
+    "model": "viewer360/modele/portofel-minimalist.glb",
+    "sample": true,
+    "orbit": "-28deg 62deg 105%",
+    "models": [
+      {
+        "color": "Maro",
+        "model": "viewer360/modele/portofel-minimalist-maro.glb"
+      },
+      {
+        "color": "Coniac",
+        "model": "viewer360/modele/portofel-minimalist-coniac.glb"
+      }
+    ],
+    "open": {
+      "orbit": "-15deg 64deg 0.5m",
+      "target": "0m 0.042m 0m"
+    }
+  }
 }
