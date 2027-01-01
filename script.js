@@ -317,8 +317,10 @@
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.setAttribute('aria-pressed', String(i === color));
-                b.innerHTML = `<i></i><span>${esc(field(c, 'name'))}</span>`;
-                b.firstChild.style.setProperty('--c', c.hex || '#7a4a28');
+                b.className = 'swatch';
+                b.setAttribute('aria-label', field(c, 'name'));
+                b.title = field(c, 'name');
+                b.style.setProperty('--c', c.hex || '#7a4a28');
                 b.addEventListener('click', () => {
                     color = i;
                     drawColors();
@@ -329,6 +331,7 @@
                 });
                 return b;
             }));
+            $('.picked-color', box).textContent = field(colors[color], 'name');
             const own = colors[color].image && colors.findIndex((c) => c.image === colors[color].image) === color;
             $('.note', box).hidden = !!own;
         }
