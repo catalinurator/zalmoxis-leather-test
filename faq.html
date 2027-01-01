@@ -2,264 +2,134 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Întrebări Frecvente | Zalmoxis Leather</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-en="FAQ | Zalmoxis Leather">Întrebări frecvente | Zalmoxis Leather</title>
+    <meta name="description" content="Livrare, retur, garanție, personalizare și îngrijirea pielii naturale.">
+    <meta name="theme-color" content="#26120a">
+    <link rel="canonical" href="https://catalinurator.github.io/zalmoxis-leather-test/faq.html">
 
-    <!-- Open Graph (previzualizare pe WhatsApp / Instagram / Facebook) -->
-    <!-- ⚠️ Înlocuiește domeniul de mai jos cu adresa reală a site-ului -->
+    <!-- Previzualizare pe WhatsApp / Instagram / Facebook. La schimbarea domeniului, înlocuiește adresa de mai jos. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Zalmoxis Leather">
-    <meta property="og:title" content="Întrebări Frecvente | Zalmoxis Leather">
-    <meta property="og:description" content="Livrare, retur, personalizare și îngrijirea pielii naturale — tot ce trebuie să știi înainte de a comanda.">
-    <meta property="og:image" content="https://example.com/zalmoxis-leather/hero.jpg">
-    <meta property="og:url" content="https://example.com/zalmoxis-leather/faq.html">
+    <meta property="og:title" content="Întrebări frecvente | Zalmoxis Leather">
+    <meta property="og:description" content="Livrare, retur, garanție, personalizare și îngrijirea pielii naturale.">
+    <meta property="og:image" content="https://catalinurator.github.io/zalmoxis-leather-test/image/og.jpg">
+    <meta property="og:url" content="https://catalinurator.github.io/zalmoxis-leather-test/faq.html">
     <meta property="og:locale" content="ro_RO">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Întrebări Frecvente | Zalmoxis Leather">
-    <meta name="twitter:description" content="Livrare, retur, personalizare și îngrijirea pielii naturale.">
-    <meta name="twitter:image" content="https://example.com/zalmoxis-leather/hero.jpg">
+
+    <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .faq-hero {
-            padding: 150px 20px 50px;
-            text-align: center;
-            background-color: var(--color-card-bg);
-        }
-        .faq-hero h1 { font-family: var(--font-heading); font-size: 2.6rem; margin-bottom: 12px; }
-        .faq-hero p { color: var(--color-grey); max-width: 520px; margin: 0 auto; }
-
-        .faq-list { max-width: 780px; margin: 0 auto; padding: 60px 0; }
-
-        .faq-item {
-            border-bottom: 1px solid rgba(140, 98, 57, 0.2);
-        }
-        .faq-question {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 22px 4px;
-            background: none;
-            border: none;
-            text-align: left;
-            font-family: var(--font-heading);
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--color-dark);
-            cursor: pointer;
-        }
-        .faq-icon {
-            flex-shrink: 0;
-            width: 22px;
-            height: 22px;
-            position: relative;
-        }
-        .faq-icon::before, .faq-icon::after {
-            content: '';
-            position: absolute;
-            background: var(--color-accent);
-            transition: transform 0.3s ease;
-        }
-        .faq-icon::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
-        .faq-icon::after { left: 50%; top: 0; width: 2px; height: 100%; transform: translateX(-50%); }
-        .faq-item.open .faq-icon::after { transform: translateX(-50%) rotate(90deg); opacity: 0; }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
-        }
-        .faq-answer-inner {
-            padding: 0 4px 22px;
-            color: var(--color-grey);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            max-width: 640px;
-        }
-
-        .faq-cta {
-            text-align: center;
-            padding: 20px 20px 90px;
-        }
-        .faq-cta p { color: var(--color-grey); margin-bottom: 6px; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Figtree:wght@400;500;600&family=Ysabeau:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20270101">
 </head>
-<body>
+<body data-base="">
+<a class="skip" href="#continut" data-en="Skip to content">Sari la conținut</a>
 
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo" style="text-decoration: none !important; border: none !important;">ZALMOXIS</a>
-            <div class="nav-right">
-                <nav class="nav-menu">
-                    <a href="index.html" data-i18n="nav_home">Acasă</a>
-                    <a href="collections.html" data-i18n="nav_collections">Colecții</a>
-                    <a href="index.html#produse" data-i18n="nav_products">Produse</a>
-                    <a href="index.html#atelier" data-i18n="nav_atelier">Atelier</a>
-                    <a href="index.html#proces" data-i18n="nav_process">Cum lucrăm</a>
-                    <a href="faq.html" class="active" data-i18n="nav_faq">Întrebări Frecvente</a>
-                    <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
-                    <div class="lang-seg" id="langSeg" role="group" aria-label="Alege limba">
-                        <button type="button" class="lang-seg-btn" data-lang="ro">RO</button>
-                        <button type="button" class="lang-seg-btn" data-lang="en">EN</button>
-                    </div>
-                </nav>
-                <button class="menu-toggle" aria-label="Deschide meniul">☰</button>
+<header class="top">
+    <div class="wrap">
+        <a href="index.html" class="logo">ZALMOXIS</a>
+        <nav class="nav" id="meniu" aria-label="Meniu principal" data-en-aria-label="Main menu">
+            <a href="index.html" style="--i:0" data-en="Home">Acasă</a>
+            <a href="collections.html" style="--i:1" data-en="Collections">Colecții</a>
+            <a href="index.html#atelier" style="--i:2" data-en="Workshop">Atelier</a>
+            <a href="index.html#proces" style="--i:3" data-en="How we work">Cum lucrăm</a>
+            <a href="faq.html" style="--i:4" aria-current="page" data-en="FAQ">Întrebări</a>
+            <div class="lang" role="group" aria-label="Limba" data-en-aria-label="Language">
+                <button type="button" data-lang="ro" aria-pressed="true">RO</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
             </div>
+            <button type="button" class="btn small" data-chat><span data-en="Contact">Contact</span></button>
+        </nav>
+        <button type="button" class="burger" aria-label="Meniu" data-en-aria-label="Menu" aria-expanded="false" aria-controls="meniu"><i></i><i></i></button>
+    </div>
+</header>
+
+<main id="continut">
+<section class="pagehead">
+    <div class="wrap">
+        <h1 data-en="Frequently asked questions">Întrebări frecvente</h1>
+        <p data-en="Everything you need to know about orders, delivery, personalisation and leather care.">Tot ce trebuie să știi despre comenzi, livrare, personalizare și îngrijirea pielii naturale.</p>
+    </div>
+</section>
+<section class="band">
+    <div class="faq">
+        <details open>
+            <summary data-en="How long does delivery take?">Cât durează livrarea?</summary>
+            <p data-en="We deliver across Moldova, usually within 1-3 business days after order confirmation. For personalised orders (engraving, custom colour), production time is added on top of delivery, we&#x27;ll confirm the exact timeline with you.">Livrăm în toată Moldova, de regulă în 1-3 zile lucrătoare de la confirmarea comenzii. Pentru comenzi personalizate (gravură, culoare la cerere), termenul de execuție se adaugă la timpul de livrare, îți spunem exact la confirmare.</p>
+        </details>
+        <details>
+            <summary data-en="What payment methods do you accept?">Ce metode de plată acceptați?</summary>
+            <p data-en="Cash on delivery or bank transfer, depending on the courier. We confirm the exact details when we call or message you to confirm the order.">Plata se face ramburs (numerar la livrare) sau prin transfer, în funcție de curier. Detaliile exacte se stabilesc atunci când confirmăm comanda prin telefon sau mesaj.</p>
+        </details>
+        <details>
+            <summary data-en="Can I return or exchange a product?">Pot returna sau schimba un produs?</summary>
+            <p data-en="Yes. You have 14 days from receiving the package to return the product, as long as it wasn&#x27;t personalised and is in its original condition. Personalised items (engraving, custom colour) can&#x27;t be returned, since they&#x27;re made specifically for you.">Da. Ai la dispoziție 14 zile de la primirea coletului pentru a returna produsul, dacă nu a fost personalizat și este în starea inițială. Pentru produsele personalizate (gravură, culoare specială), returul nu este posibil, exact fiindcă sunt făcute special pentru tine.</p>
+        </details>
+        <details>
+            <summary data-en="How do I take care of the leather?">Cum am grijă de piele?</summary>
+            <p data-en="Vegetable-tanned natural leather needs little care: avoid prolonged exposure to moisture and direct sunlight, and occasionally apply a natural leather conditioner. It&#x27;s normal for the colour to develop a darker patina over time, that&#x27;s part of the charm of natural leather, not a flaw.">Pielea naturală tăbăcită vegetal are nevoie de puțină atenție: evită expunerea prelungită la umezeală și soare direct, iar din când în când poți aplica o cremă naturală de întreținere. E normal ca, în timp, culoarea să capete o patină mai închisă, asta face parte din farmecul pielii naturale, nu e un defect.</p>
+        </details>
+        <details>
+            <summary data-en="How long does a personalised order (engraving, colour) take?">Cât durează o comandă personalizată (gravură, culoare)?</summary>
+            <p data-en="Generally 3-7 business days, depending on complexity and current workload. We&#x27;ll confirm the exact timeline once we discuss the details.">În general 3-7 zile lucrătoare, în funcție de complexitate și de câte comenzi avem în lucru. Îți confirmăm termenul exact când discutăm detaliile.</p>
+        </details>
+        <details>
+            <summary data-en="Are all products really handmade?">Toate produsele sunt chiar lucrate manual?</summary>
+            <p data-en="Yes, entirely. We don&#x27;t use automated production lines, every piece is cut, stitched and finished by hand, in our workshop. That&#x27;s why small natural variations can exist between products of the same model.">Da, integral. Nu folosim linii de producție automate, fiecare piesă este tăiată, cusută și finisată manual, în atelier. De aceea pot exista mici variații naturale între produse identice ca model.</p>
+        </details>
+        <details>
+            <summary data-en="What type of leather do you use?">Ce tip de piele folosiți?</summary>
+            <p data-en="Natural, vegetable-tanned cowhide, selected piece by piece. We don&#x27;t use synthetic or eco-leather.">Piele naturală de bovină, tăbăcită vegetal, aleasă bucată cu bucată. Nu folosim piele ecologică/sintetică.</p>
+        </details>
+        <details>
+            <summary data-en="Do you offer a warranty?">Oferiți garanție?</summary>
+            <p data-en="Yes, we guarantee the quality of stitching and materials for 12 months from purchase, against manufacturing defects. Normal wear (leather patina, light scratches from use) isn&#x27;t covered, as it&#x27;s a natural process.">Da, garantăm calitatea cusăturilor și a materialului pentru 12 luni de la achiziție, pentru defecte de fabricație. Uzura normală (patina pielii, zgârieturi ușoare din utilizare) nu intră la garanție, fiind un proces natural.</p>
+        </details>
+    </div>
+</section>
+<section class="band orangeband">
+    <div class="wrap split">
+        <h2 data-en="Didn&#x27;t find your answer?">Nu ai găsit răspunsul căutat?</h2>
+        <div class="row" style="margin-top:0"><button type="button" class="btn solid" data-chat><span data-en="Message us">Scrie-ne</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+</section>
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <div>
+            <a href="index.html" class="logo">ZALMOXIS</a>
+            <p data-en="Wallets, belts and bags in natural leather, made by hand.">Portofele, curele și genți din piele naturală, lucrate manual.</p>
         </div>
-    </header>
+        <div>
+            <h3 data-en="Products">Produse</h3>
+            <ul>
+                <li><a href="portofele.html" data-en="Wallets">Portofele</a></li>
+                <li><a href="curele.html" data-en="Belts">Curele</a></li>
+                <li><a href="genti.html" data-en="Bags &amp; accessories">Genți și accesorii</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 data-en="Information">Informații</h3>
+            <ul>
+                <li><a href="index.html#atelier" data-en="The workshop">Atelierul</a></li>
+                <li><a href="faq.html" data-en="Delivery, returns, care">Livrare, retur, îngrijire</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <ul>
+                <li><a href="tel:+37369639506">+373 69 639 506</a></li>
+                <li><a href="https://www.instagram.com/zalmoxis_leather" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.tiktok.com/@zalmoxis.leather" target="_blank" rel="noopener">TikTok</a></li>
+            </ul>
+        </div>
+        <p class="legal" data-en="© 2027 Zalmoxis Leather. 100% handmade in Moldova.">© 2027 Zalmoxis Leather. 100% lucrat manual în Moldova.</p>
+    </div>
+</footer>
 
-    <section class="faq-hero">
-        <h1 data-i18n="faq_title">Întrebări Frecvente</h1>
-        <p data-i18n="faq_subtitle">Tot ce trebuie să știi despre comenzi, livrare, personalizare și îngrijirea pielii naturale.</p>
-    </section>
-
-    <section class="container faq-list" id="faqList">
-        <!-- Itemii FAQ sunt generați din JS (translations), ca să rămână traduși corect -->
-    </section>
-
-    <section class="faq-cta">
-        <p data-i18n="faq_cta_text">Nu ai găsit răspunsul căutat?</p>
-        <a href="https://www.instagram.com/zalmoxis_leather" target="_blank" class="btn btn-instagram" data-i18n="faq_cta_btn">Scrie-ne pe Instagram</a>
-    </section>
-
-    <footer>
-        <p data-i18n="footer_text">&copy; 2026 Zalmoxis Leather. 100% Lucrat Manual în România.</p>
-    </footer>
-
-    <script src="script.js"></script>
-
-    <script>
-    // --- Sistem de limbă RO / EN, cu memorie (localStorage) comună pe tot site-ul ---
-    (function () {
-        const faqData = {
-            ro: [
-                { q: "Cât durează livrarea?", a: "Livrăm în toată Moldova, de regulă în 1-3 zile lucrătoare de la confirmarea comenzii. Pentru comenzi personalizate (gravură, culoare la cerere), termenul de execuție se adaugă la timpul de livrare — îți spunem exact la confirmare." },
-                { q: "Ce metode de plată acceptați?", a: "Plata se face ramburs (numerar la livrare) sau prin transfer, în funcție de curier. Detaliile exacte se stabilesc atunci când confirmăm comanda prin telefon sau mesaj." },
-                { q: "Pot returna sau schimba un produs?", a: "Da. Ai la dispoziție 14 zile de la primirea coletului pentru a returna produsul, dacă nu a fost personalizat și este în starea inițială. Pentru produsele personalizate (gravură, culoare specială), returul nu este posibil, exact fiindcă sunt făcute special pentru tine." },
-                { q: "Cum am grijă de piele?", a: "Piele naturală tăbăcită vegetal are nevoie de puțină atenție: evită expunerea prelungită la umezeală și soare direct, iar din când în când poți aplica o cremă naturală de întreținere. E normal ca, în timp, culoarea să capete o patină mai închisă — asta face parte din farmecul pielii naturale, nu e un defect." },
-                { q: "Cât durează o comandă personalizată (gravură, culoare)?", a: "În general 3-7 zile lucrătoare, în funcție de complexitate și de câte comenzi avem în lucru. Îți confirmăm termenul exact când discutăm detaliile." },
-                { q: "Toate produsele sunt chiar lucrate manual?", a: "Da, integral. Nu folosim linii de producție automate — fiecare piesă este tăiată, cusută și finisată manual, în atelier. De aceea pot exista mici variații naturale între produse identice ca model." },
-                { q: "Ce tip de piele folosiți?", a: "Piele naturală de bovină, tăbăcită vegetal, aleasă bucată cu bucată. Nu folosim piele ecologică/sintetică." },
-                { q: "Oferiți garanție?", a: "Da — garantăm calitatea cusăturilor și a materialului pentru 12 luni de la achiziție, pentru defecte de fabricație. Uzura normală (patina pielii, zgârieturi ușoare din utilizare) nu intră la garanție, fiind un proces natural." }
-            ],
-            en: [
-                { q: "How long does delivery take?", a: "We deliver across Moldova, usually within 1-3 business days after order confirmation. For personalised orders (engraving, custom colour), production time is added on top of delivery — we'll confirm the exact timeline with you." },
-                { q: "What payment methods do you accept?", a: "Cash on delivery or bank transfer, depending on the courier. We confirm the exact details when we call or message you to confirm the order." },
-                { q: "Can I return or exchange a product?", a: "Yes. You have 14 days from receiving the package to return the product, as long as it wasn't personalised and is in its original condition. Personalised items (engraving, custom colour) can't be returned, since they're made specifically for you." },
-                { q: "How do I take care of the leather?", a: "Vegetable-tanned natural leather needs little care: avoid prolonged exposure to moisture and direct sunlight, and occasionally apply a natural leather conditioner. It's normal for the colour to develop a darker patina over time — that's part of the charm of natural leather, not a flaw." },
-                { q: "How long does a personalised order (engraving, colour) take?", a: "Generally 3-7 business days, depending on complexity and current workload. We'll confirm the exact timeline once we discuss the details." },
-                { q: "Are all products really handmade?", a: "Yes, entirely. We don't use automated production lines — every piece is cut, stitched and finished by hand, in our workshop. That's why small natural variations can exist between products of the same model." },
-                { q: "What type of leather do you use?", a: "Natural, vegetable-tanned cowhide, selected piece by piece. We don't use synthetic or eco-leather." },
-                { q: "Do you offer a warranty?", a: "Yes — we guarantee the quality of stitching and materials for 12 months from purchase, against manufacturing defects. Normal wear (leather patina, light scratches from use) isn't covered, as it's a natural process." }
-            ]
-        };
-
-        const translations = {
-            ro: {
-                nav_home: "Acasă", nav_collections: "Colecții", nav_products: "Produse", nav_atelier: "Atelier", nav_process: "Cum lucrăm",
-                nav_faq: "Întrebări Frecvente", nav_contact: "Contact",
-                faq_title: "Întrebări Frecvente",
-                faq_subtitle: "Tot ce trebuie să știi despre comenzi, livrare, personalizare și îngrijirea pielii naturale.",
-                faq_cta_text: "Nu ai găsit răspunsul căutat?",
-                faq_cta_btn: "Scrie-ne pe Instagram",
-                footer_text: "&copy; 2026 Zalmoxis Leather. 100% Lucrat Manual în România."
-            },
-            en: {
-                nav_home: "Home", nav_collections: "Collections", nav_products: "Products", nav_atelier: "Workshop", nav_process: "How We Work",
-                nav_faq: "FAQ", nav_contact: "Contact",
-                faq_title: "Frequently Asked Questions",
-                faq_subtitle: "Everything you need to know about orders, delivery, personalisation and leather care.",
-                faq_cta_text: "Didn't find what you were looking for?",
-                faq_cta_btn: "Message us on Instagram",
-                footer_text: "&copy; 2026 Zalmoxis Leather. 100% Handmade in Romania."
-            }
-        };
-
-        function renderFaq(lang) {
-            const list = document.getElementById("faqList");
-            list.innerHTML = "";
-            faqData[lang].forEach((item, i) => {
-                const el = document.createElement("div");
-                el.className = "faq-item";
-                el.innerHTML = `
-                    <button class="faq-question" aria-expanded="false">
-                        <span>${item.q}</span>
-                        <span class="faq-icon"></span>
-                    </button>
-                    <div class="faq-answer"><div class="faq-answer-inner">${item.a}</div></div>
-                `;
-                const btn = el.querySelector(".faq-question");
-                const answer = el.querySelector(".faq-answer");
-                btn.addEventListener("click", () => {
-                    const isOpen = el.classList.contains("open");
-                    list.querySelectorAll(".faq-item.open").forEach((openEl) => {
-                        openEl.classList.remove("open");
-                        openEl.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-                        openEl.querySelector(".faq-answer").style.maxHeight = null;
-                    });
-                    if (!isOpen) {
-                        el.classList.add("open");
-                        btn.setAttribute("aria-expanded", "true");
-                        answer.style.maxHeight = answer.scrollHeight + "px";
-                    }
-                });
-                list.appendChild(el);
-            });
-        }
-
-        function applyLanguage(lang) {
-            document.documentElement.setAttribute("lang", lang);
-            const t = translations[lang];
-            document.querySelectorAll("[data-i18n]").forEach((el) => {
-                const key = el.getAttribute("data-i18n");
-                if (t[key] !== undefined) el.innerHTML = t[key];
-            });
-            document.querySelectorAll(".lang-seg-btn").forEach((b) => {
-                b.classList.toggle("is-active", b.dataset.lang === lang);
-            });
-            renderFaq(lang);
-            localStorage.setItem("zalmoxisLang", lang);
-        }
-
-        let currentLang = localStorage.getItem("zalmoxisLang") || "ro";
-        applyLanguage(currentLang);
-
-        document.querySelectorAll(".lang-seg-btn").forEach((b) => {
-            b.addEventListener("click", () => {
-                currentLang = b.dataset.lang;
-                applyLanguage(currentLang);
-            });
-        });
-    })();
-    </script>
-
-<!-- Buton flotant Instagram + Viber -->
-<div class="zfab-wrap" id="zfabWrap">
-    <button class="zfab-main" id="zfabMain" aria-label="Contactează-ne">
-        <svg class="zfab-icon-plus" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
-    <a class="zfab-option zfab-viber" href="viber://chat?number=%2B37369639506" target="_blank" rel="noopener" aria-label="Scrie-ne pe Viber">
-        <span class="zfab-label">Viber</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.8 1.44 5.3 3.7 6.94L5 22l4.3-2.02c.86.2 1.76.32 2.7.32 5.52 0 10-4.02 10-9s-4.48-9-10-9z"/></svg>
-    </a>
-    <a class="zfab-option zfab-instagram" href="https://www.instagram.com/zalmoxis_leather" target="_blank" rel="noopener" aria-label="Scrie-ne pe Instagram">
-        <span class="zfab-label">Instagram</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-    </a>
-</div>
-<script>
-(function(){
-    var wrap = document.getElementById('zfabWrap');
-    var main = document.getElementById('zfabMain');
-    if(!wrap || !main) return;
-    main.addEventListener('click', function(e){ e.stopPropagation(); wrap.classList.toggle('open'); });
-    document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) wrap.classList.remove('open'); });
-})();
-</script>
-
+<script src="script.js?v=20270101"></script>
 </body>
 </html>

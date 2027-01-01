@@ -2,288 +2,185 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zalmoxis Leather | Piele Naturală & Lucru Manual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-en="Zalmoxis Leather | Natural leather, made by hand">Zalmoxis Leather | Piele naturală, lucru manual</title>
+    <meta name="description" content="Portofele, curele și genți din piele naturală, lucrate integral manual în atelier. Livrare în toată Moldova.">
+    <meta name="theme-color" content="#26120a">
+    <link rel="canonical" href="https://catalinurator.github.io/zalmoxis-leather-test/">
 
-    <!-- Open Graph (previzualizare pe WhatsApp / Instagram / Facebook) -->
-    <!-- ⚠️ Înlocuiește domeniul de mai jos cu adresa reală a site-ului -->
+    <!-- Previzualizare pe WhatsApp / Instagram / Facebook. La schimbarea domeniului, înlocuiește adresa de mai jos. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Zalmoxis Leather">
-    <meta property="og:title" content="Zalmoxis Leather | Piele Naturală & Lucru Manual">
-    <meta property="og:description" content="Portofele, curele și genți din piele naturală, lucrate integral manual în atelier. Piele. Timp. Măiestrie.">
-    <meta property="og:image" content="https://example.com/zalmoxis-leather/hero.jpg">
-    <meta property="og:url" content="https://example.com/zalmoxis-leather/index.html">
+    <meta property="og:title" content="Zalmoxis Leather | Piele naturală, lucru manual">
+    <meta property="og:description" content="Portofele, curele și genți din piele naturală, lucrate integral manual în atelier. Livrare în toată Moldova.">
+    <meta property="og:image" content="https://catalinurator.github.io/zalmoxis-leather-test/image/og.jpg">
+    <meta property="og:url" content="https://catalinurator.github.io/zalmoxis-leather-test/">
     <meta property="og:locale" content="ro_RO">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Zalmoxis Leather | Piele Naturală & Lucru Manual">
-    <meta name="twitter:description" content="Portofele, curele și genți din piele naturală, lucrate integral manual în atelier.">
-    <meta name="twitter:image" content="https://example.com/zalmoxis-leather/hero.jpg">
+
+    <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Figtree:wght@400;500;600&family=Ysabeau:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20270101">
 </head>
-<body>
+<body data-base="">
+<a class="skip" href="#continut" data-en="Skip to content">Sari la conținut</a>
 
-    <header>
-        <div class="nav-container">
-            <a href="#" class="logo" style="text-decoration: none !important; border: none !important;">ZALMOXIS</a>
-            <div class="nav-right">
-                <nav class="nav-menu">
-                    <a href="index.html" class="active" data-i18n="nav_home">Acasă</a>
-                    <a href="collections.html" data-i18n="nav_collections">Colecții</a>
-                    <a href="#produse" data-i18n="nav_products">Produse</a>
-                    <a href="#atelier" data-i18n="nav_atelier">Atelier</a>
-                    <a href="#proces" data-i18n="nav_process">Cum lucrăm</a>
-                    <a href="faq.html" data-i18n="nav_faq">Întrebări Frecvente</a>
-                    <a href="#contact" data-i18n="nav_contact">Contact</a>
-                    <div class="lang-seg" id="langSeg" role="group" aria-label="Alege limba">
-                        <button type="button" class="lang-seg-btn" data-lang="ro">RO</button>
-                        <button type="button" class="lang-seg-btn" data-lang="en">EN</button>
-                    </div>
-                </nav>
-                <button class="menu-toggle" aria-label="Deschide meniul">☰</button>
+<header class="top">
+    <div class="wrap">
+        <a href="index.html" class="logo">ZALMOXIS</a>
+        <nav class="nav" id="meniu" aria-label="Meniu principal" data-en-aria-label="Main menu">
+            <a href="index.html" style="--i:0" aria-current="page" data-en="Home">Acasă</a>
+            <a href="collections.html" style="--i:1" data-en="Collections">Colecții</a>
+            <a href="index.html#atelier" style="--i:2" data-en="Workshop">Atelier</a>
+            <a href="index.html#proces" style="--i:3" data-en="How we work">Cum lucrăm</a>
+            <a href="faq.html" style="--i:4" data-en="FAQ">Întrebări</a>
+            <div class="lang" role="group" aria-label="Limba" data-en-aria-label="Language">
+                <button type="button" data-lang="ro" aria-pressed="true">RO</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <button type="button" class="btn small" data-chat><span data-en="Contact">Contact</span></button>
+        </nav>
+        <button type="button" class="burger" aria-label="Meniu" data-en-aria-label="Menu" aria-expanded="false" aria-controls="meniu"><i></i><i></i></button>
+    </div>
+</header>
+
+<main id="continut">
+<section class="hero">
+    <div class="hero-text">
+        <h1 data-en="Natural leather, made by hand">Piele naturală, lucrată manual</h1>
+        <p data-en="Bags, wallets and belts cut, stitched and finished in our workshop, one piece at a time.">Genți, portofele și curele tăiate, cusute și finisate în atelierul nostru, bucată cu bucată.</p>
+        <div class="row">
+            <a href="collections.html" class="btn"><span data-en="View the collection">Vezi colecția</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <button type="button" class="btn line" data-chat><span data-en="Message us">Scrie-ne</span></button>
+        </div>
+    </div>
+    <figure><img src="image/geanta1.jpg" width="960" height="1280" alt="Geantă din piele naturală coniac, lucrată manual" data-en-alt="Handmade bag in cognac natural leather" fetchpriority="high"></figure>
+</section>
+
+<section class="band" id="produse">
+    <div class="wrap">
+        <h2 data-en="Our products">Produsele noastre</h2>
+        <div class="cats">
+            <a href="portofele.html" class="cat up">
+                <span class="pic"><img src="image/portmoneu1.jpg" width="1280" height="960" alt="" loading="lazy"></span>
+                <h3 data-en="Wallets">Portofele</h3>
+                <p data-en="Slim, compact and durable.">Subțiri, compacte și durabile.</p>
+                <span class="more" data-en="View collection">Vezi colecția</span>
+            </a>
+            <a href="curele.html" class="cat up">
+                <span class="pic"><img src="image/curea1.jpg" width="733" height="622" alt="" loading="lazy"></span>
+                <h3 data-en="Belts">Curele</h3>
+                <p data-en="Thick leather, built to last a lifetime.">Din piele groasă, pentru o viață întreagă.</p>
+                <span class="more" data-en="View collection">Vezi colecția</span>
+            </a>
+            <a href="genti.html" class="cat up">
+                <span class="pic"><img src="image/geanta1.jpg" width="960" height="1280" alt="" loading="lazy"></span>
+                <h3 data-en="Bags &amp; accessories">Genți și accesorii</h3>
+                <p data-en="Classic design, maximum utility.">Design clasic și utilitate maximă.</p>
+                <span class="more" data-en="View collection">Vezi colecția</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="band darkband">
+    <div class="wrap split">
+        <a href="products/portmoneu-masina.html" class="picfirst up"><img src="image/portmoneu-masina-maro.jpg" width="785" height="995" style="aspect-ratio:1/1.05" alt="Portmoneu auto din piele maro, deschis" data-en-alt="Brown leather car wallet, open" loading="lazy"></a>
+        <div class="up">
+            <h2 data-en="Car wallet">Portmoneu auto</h2>
+            <p data-en="Made entirely from full-grain natural leather, hand-cut and hand-stitched with extremely durable waxed thread. An accessory that doesn&#x27;t just last, it gains character with every year of use.">Realizat integral din piele naturală full-grain, tăiat și cusut manual cu ață cerată extrem de rezistentă. Un accesoriu care nu doar că rezistă în timp, dar capătă caracter cu fiecare an de utilizare.</p>
+            <div class="row">
+                <a href="products/portmoneu-masina.html" class="btn"><span data-en="View product">Vezi produsul</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             </div>
         </div>
-    </header>
+    </div>
+</section>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Zalmoxis Leather</h1>
-            <p class="slogan" data-i18n="hero_slogan">Piele naturală. Lucrat manual. Calitate reală.</p>
-            <a href="#produse" class="btn" data-i18n="hero_cta">Vezi Colecția</a>
+<section class="band" id="proces">
+    <div class="wrap">
+        <h2 data-en="How we work">Cum lucrăm</h2>
+        <ol class="steps">
+            <li class="up">
+                <h3 data-en="Choosing the leather">Alegerea pielii</h3>
+                <p data-en="We only use carefully selected natural leather.">Folosim doar piele naturală atent selecționată.</p>
+            </li>
+            <li class="up">
+                <h3 data-en="Hand cutting">Tăiere manuală</h3>
+                <p data-en="Every piece is cut and checked individually.">Fiecare piesă este tăiată și verificată individual.</p>
+            </li>
+            <li class="up">
+                <h3 data-en="Hand stitching">Cusătură manuală</h3>
+                <p data-en="We use the traditional saddle stitch, far more durable than machine stitching.">Folosim cusătura tradițională în două ace (saddle stitch), mult mai rezistentă decât cea la mașină.</p>
+            </li>
+            <li class="up">
+                <h3 data-en="Premium finishing">Finisare premium</h3>
+                <p data-en="Edges are rounded, sanded in stages and treated with a special wax for a fine finish.">Marginile sunt rotunjite, șlefuite succesiv și tratate cu ceară specială pentru un aspect fin.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="band soft" id="atelier">
+    <div class="wrap split">
+        <div class="up">
+            <h2 data-en="The Zalmoxis workshop">Atelierul Zalmoxis</h2>
+            <p data-en="Every product starts with careful selection of natural leather and is made entirely by hand, in our workshop. We don&#x27;t use mass-production machines, we rely on traditional leatherworking techniques.">Fiecare produs începe cu alegerea atentă a pielii naturale și este realizat în totalitate manual, în atelierul nostru. Nu folosim mașini de serie, ci ne bazăm pe tehnici tradiționale de marochinărie.</p>
+            <p data-en="We focus on detail, sturdy stitching and perfectly finished edges, so every piece becomes a unique item with its own story.">Ne concentrăm pe detalii, pe robustețea cusăturilor și pe finisarea perfectă a marginilor, astfel încât fiecare obiect să devină o piesă unică cu propria poveste.</p>
         </div>
-    </section>
+        <img class="picfirst up" src="image/atelier-1400.jpg" width="1400" height="800" style="aspect-ratio:4/3" alt="Atelier de marochinărie" data-en-alt="Leather workshop" loading="lazy">
+    </div>
+</section>
 
-    <section class="featured-product">
-        <div class="container grid-2">
-            <div class="featured-text">
-                <span class="tag" data-i18n="featured_tag">Recomandarea Noastră</span>
-                <h2 data-i18n="featured_title">Portofel Auto</h2>
-                <p data-i18n="featured_text">Realizat integral din piele naturală full-grain, tăiat și cusut manual cu ață cerată extrem de rezistentă. Un accesoriu care nu doar că rezistă în timp, dar capătă caracter cu fiecare an de utilizare.</p>
-                <a href="#contact" class="btn btn-dark" data-i18n="featured_cta">Comandă prin Mesaj</a>
-            </div>
-            
-            <div class="featured-image">
-                <a href="products/portmoneu-masina.html" style="display: block; border: none !important; text-decoration: none !important;">
-                    <img src="image/portmoneu-masina-negru.jpg" alt="Portofel Classic Zalmoxis">
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="produse" class="products-section">
-        <div class="container">
-            <h2 class="section-title" data-i18n="products_title">Produsele Noastre</h2>
-            <div class="products-grid">
-                <a href="portofele.html" class="product-card-link">
-                    <div class="product-card">
-                        <div class="product-img-box">
-                            <img src="image/portmoneu1.jpg" alt="Portofel Minimalist">
-                        </div>
-                        <h3 data-i18n="card_wallets_title">Portofele</h3>
-                        <p data-i18n="card_wallets_desc">Subțiri, compacte și durabile.</p>
-                        <span class="view-more" data-i18n="view_more">Vezi colecția →</span>
-                    </div>
-                </a>
-
-                <a href="curele.html" class="product-card-link">
-                    <div class="product-card">
-                        <div class="product-img-box">
-                            <img src="image/curea1.png" alt="Curea Classic">
-                        </div>
-                        <h3 data-i18n="card_belts_title">Curele</h3>
-                        <p data-i18n="card_belts_desc">Din piele groasă, pentru o viață întreagă.</p>
-                        <span class="view-more" data-i18n="view_more">Vezi colecția →</span>
-                    </div>
-                </a>
-
-                <a href="genti.html" class="product-card-link">
-                    <div class="product-card">
-                        <div class="product-img-box">
-                            <img src="image/geanta1.jpg" alt="Geantă Vintage">
-                        </div>
-                        <h3 data-i18n="card_bags_title">Genți &amp; Accesorii</h3>
-                        <p data-i18n="card_bags_desc">Design clasic și utilitate maximă.</p>
-                        <span class="view-more" data-i18n="view_more">Vezi colecția →</span>
-                    </div>
-                </a>
+<section class="band orangeband" id="contact">
+    <div class="wrap split">
+        <div class="up">
+            <h2 data-en="Want a personalised product?">Vrei un produs personalizat?</h2>
+            <p data-en="Because everything is handmade, we can adapt products to your preferences: leather colour, thread colour or engraving.">Deoarece lucrăm totul manual, putem adapta produsele după preferințele tale: culoarea pielii, culoarea aței sau gravură.</p>
+            <div class="row">
+                <button type="button" class="btn solid" data-order><span data-en="Order personalised">Comandă personalizat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+                <button type="button" class="btn line" data-chat><span data-en="Talk to us">Discută cu noi</span></button>
             </div>
         </div>
-    </section>
+        <img class="up" src="image/portmoneu-masina-negru.jpg" width="896" height="1195" style="aspect-ratio:4/3;object-position:50% 12%" alt="Portmoneu negru cu numele clientului gravat în piele" data-en-alt="Black wallet with the customer's name embossed in the leather" loading="lazy">
+    </div>
+</section>
+</main>
 
-    <section id="atelier" class="about-section">
-        <div class="container grid-2">
-            <div class="about-image">
-                <img src="image/atelier.jpg" alt="Atelierul Zalmoxis">
-            </div>
-            <div class="about-text">
-                <h2 data-i18n="atelier_title">Atelierul Zalmoxis</h2>
-                <p data-i18n="atelier_p1">Fiecare produs începe cu alegerea atentă a pielii naturale și este realizat în totalitate manual, în atelierul nostru. Nu folosim mașini de serie, ci ne bazăm pe tehnici tradiționale de marochinărie.</p>
-                <p data-i18n="atelier_p2">Ne concentrăm pe detalii, pe robustețea cusăturilor și pe finisarea perfectă a marginilor, astfel încât fiecare obiect să devină o piesă unică cu propria poveste.</p>
-            </div>
+<footer class="foot">
+    <div class="wrap">
+        <div>
+            <a href="index.html" class="logo">ZALMOXIS</a>
+            <p data-en="Wallets, belts and bags in natural leather, made by hand.">Portofele, curele și genți din piele naturală, lucrate manual.</p>
         </div>
-    </section>
-
-    <section id="proces" class="process">
-        <div class="container">
-            <div class="process-grid">
-                <div class="process-step">
-                    <div class="step-content">
-                        <h3 data-i18n="step1_title">Alegerea pielii</h3>
-                        <p data-i18n="step1_desc">Folosim doar piele naturală atent selecționată.</p>
-                    </div>
-                    <div class="step-number">01</div>
-                </div>
-                <div class="process-step">
-                    <div class="step-content">
-                        <h3 data-i18n="step2_title">Tăiere manuală</h3>
-                        <p data-i18n="step2_desc">Fiecare piesă este tăiată și verificată individual.</p>
-                    </div>
-                    <div class="step-number">02</div>
-                </div>
-                <div class="process-step">
-                    <div class="step-content">
-                        <h3 data-i18n="step3_title">Cusătură manuală</h3>
-                        <p data-i18n="step3_desc">Folosim cusătura tradițională în două ace (saddle stitch), mult mai rezistentă decât cea la mașină.</p>
-                    </div>
-                    <div class="step-number">03</div>
-                </div>
-                <div class="process-step">
-                    <div class="step-content">
-                        <h3 data-i18n="step4_title">Finisare premium</h3>
-                        <p data-i18n="step4_desc">Marginile sunt rotunjite, șlefuite succesiv și tratate cu ceară specială pentru un aspect fin.</p>
-                    </div>
-                    <div class="step-number">04</div>
-                </div>
-            </div>
+        <div>
+            <h3 data-en="Products">Produse</h3>
+            <ul>
+                <li><a href="portofele.html" data-en="Wallets">Portofele</a></li>
+                <li><a href="curele.html" data-en="Belts">Curele</a></li>
+                <li><a href="genti.html" data-en="Bags &amp; accessories">Genți și accesorii</a></li>
+            </ul>
         </div>
-    </section>
-
-    <section id="contact" class="contact-section">
-        <div class="container text-center">
-            <h2 data-i18n="contact_title">Vrei un produs personalizat?</h2>
-            <p data-i18n="contact_text">Deoarece lucrăm totul manual, putem adapta produsele după preferințele tale (culoarea pielii, culoarea aței sau gravură).</p>
-            <div class="contact-links">
-                <a href="https://www.instagram.com/zalmoxis_leather" target="_blank" class="btn btn-instagram" data-i18n="contact_instagram">Urmărește-ne pe Instagram</a>
-                <p class="instagram-handle">@zalmoxis_leather</p>
-            </div>
+        <div>
+            <h3 data-en="Information">Informații</h3>
+            <ul>
+                <li><a href="index.html#atelier" data-en="The workshop">Atelierul</a></li>
+                <li><a href="faq.html" data-en="Delivery, returns, care">Livrare, retur, îngrijire</a></li>
+            </ul>
         </div>
-    </section>
+        <div>
+            <h3>Contact</h3>
+            <ul>
+                <li><a href="tel:+37369639506">+373 69 639 506</a></li>
+                <li><a href="https://www.instagram.com/zalmoxis_leather" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.tiktok.com/@zalmoxis.leather" target="_blank" rel="noopener">TikTok</a></li>
+            </ul>
+        </div>
+        <p class="legal" data-en="© 2027 Zalmoxis Leather. 100% handmade in Moldova.">© 2027 Zalmoxis Leather. 100% lucrat manual în Moldova.</p>
+    </div>
+</footer>
 
-    <footer>
-        <p data-i18n="footer_text">&copy; 2026 Zalmoxis Leather. 100% Lucrat Manual în România.</p>
-    </footer>
-    <script src="script.js"></script>
-
-    <script>
-    // --- Sistem de limbă RO / EN, cu memorie (localStorage) valabilă pe tot site-ul ---
-    // Folosește aceeași cheie ("zalmoxisLang") ca paginile de produs, deci limba
-    // rămâne aceeași când navighezi între index.html și produse.
-    (function () {
-        const translations = {
-            ro: {
-                nav_home: "Acasă", nav_collections: "Colecții", nav_products: "Produse", nav_atelier: "Atelier",
-                nav_process: "Cum lucrăm", nav_faq: "Întrebări Frecvente", nav_contact: "Contact",
-                hero_slogan: "Piele naturală. Lucrat manual. Calitate reală.",
-                hero_cta: "Vezi Colecția",
-                featured_tag: "Recomandarea Noastră",
-                featured_title: "Portofel Auto",
-                featured_text: "Realizat integral din piele naturală full-grain, tăiat și cusut manual cu ață cerată extrem de rezistentă. Un accesoriu care nu doar că rezistă în timp, dar capătă caracter cu fiecare an de utilizare.",
-                featured_cta: "Comandă prin Mesaj",
-                products_title: "Produsele Noastre",
-                card_wallets_title: "Portofele", card_wallets_desc: "Subțiri, compacte și durabile.",
-                card_belts_title: "Curele", card_belts_desc: "Din piele groasă, pentru o viață întreagă.",
-                card_bags_title: "Genți &amp; Accesorii", card_bags_desc: "Design clasic și utilitate maximă.",
-                view_more: "Vezi colecția →",
-                atelier_title: "Atelierul Zalmoxis",
-                atelier_p1: "Fiecare produs începe cu alegerea atentă a pielii naturale și este realizat în totalitate manual, în atelierul nostru. Nu folosim mașini de serie, ci ne bazăm pe tehnici tradiționale de marochinărie.",
-                atelier_p2: "Ne concentrăm pe detalii, pe robustețea cusăturilor și pe finisarea perfectă a marginilor, astfel încât fiecare obiect să devină o piesă unică cu propria poveste.",
-                step1_title: "Alegerea pielii", step1_desc: "Folosim doar piele naturală atent selecționată.",
-                step2_title: "Tăiere manuală", step2_desc: "Fiecare piesă este tăiată și verificată individual.",
-                step3_title: "Cusătură manuală", step3_desc: "Folosim cusătura tradițională în două ace (saddle stitch), mult mai rezistentă decât cea la mașină.",
-                step4_title: "Finisare premium", step4_desc: "Marginile sunt rotunjite, șlefuite succesiv și tratate cu ceară specială pentru un aspect fin.",
-                contact_title: "Vrei un produs personalizat?",
-                contact_text: "Deoarece lucrăm totul manual, putem adapta produsele după preferințele tale (culoarea pielii, culoarea aței sau gravură).",
-                contact_instagram: "Urmărește-ne pe Instagram",
-                footer_text: "&copy; 2026 Zalmoxis Leather. 100% Lucrat Manual în România."
-            },
-            en: {
-                nav_home: "Home", nav_collections: "Collections", nav_products: "Products", nav_atelier: "Workshop",
-                nav_process: "How We Work", nav_faq: "FAQ", nav_contact: "Contact",
-                hero_slogan: "Natural leather. Handmade. Real quality.",
-                hero_cta: "View Collection",
-                featured_tag: "Our Recommendation",
-                featured_title: "Car Wallet",
-                featured_text: "Made entirely from full-grain natural leather, hand-cut and hand-stitched with extremely durable waxed thread. An accessory that doesn't just last — it gains character with every year of use.",
-                featured_cta: "Order via Message",
-                products_title: "Our Products",
-                card_wallets_title: "Wallets", card_wallets_desc: "Slim, compact and durable.",
-                card_belts_title: "Belts", card_belts_desc: "Thick leather, built to last a lifetime.",
-                card_bags_title: "Bags &amp; Accessories", card_bags_desc: "Classic design, maximum utility.",
-                view_more: "View collection →",
-                atelier_title: "The Zalmoxis Workshop",
-                atelier_p1: "Every product starts with careful selection of natural leather and is made entirely by hand, in our workshop. We don't use mass-production machines — we rely on traditional leatherworking techniques.",
-                atelier_p2: "We focus on detail, sturdy stitching and perfectly finished edges, so every piece becomes a unique item with its own story.",
-                step1_title: "Choosing the leather", step1_desc: "We only use carefully selected natural leather.",
-                step2_title: "Hand cutting", step2_desc: "Every piece is cut and checked individually.",
-                step3_title: "Hand stitching", step3_desc: "We use the traditional saddle stitch, far more durable than machine stitching.",
-                step4_title: "Premium finishing", step4_desc: "Edges are rounded, sanded in stages and treated with a special wax for a fine finish.",
-                contact_title: "Want a personalised product?",
-                contact_text: "Because everything is handmade, we can adapt products to your preferences (leather colour, thread colour or engraving).",
-                contact_instagram: "Follow us on Instagram",
-                footer_text: "&copy; 2026 Zalmoxis Leather. 100% Handmade in Romania."
-            }
-        };
-
-        function applyLanguage(lang) {
-            document.documentElement.setAttribute("lang", lang);
-            const t = translations[lang];
-            document.querySelectorAll("[data-i18n]").forEach((el) => {
-                const key = el.getAttribute("data-i18n");
-                if (t[key] !== undefined) el.innerHTML = t[key];
-            });
-            document.querySelectorAll(".lang-seg-btn").forEach((b) => {
-                b.classList.toggle("is-active", b.dataset.lang === lang);
-            });
-            localStorage.setItem("zalmoxisLang", lang);
-        }
-
-        let currentLang = localStorage.getItem("zalmoxisLang") || "ro";
-        applyLanguage(currentLang);
-
-        document.querySelectorAll(".lang-seg-btn").forEach((b) => {
-            b.addEventListener("click", () => {
-                currentLang = b.dataset.lang;
-                applyLanguage(currentLang);
-            });
-        });
-    })();
-    </script>
-
-<!-- Buton flotant Instagram + Viber -->
-<div class="zfab-wrap" id="zfabWrap">
-    <button class="zfab-main" id="zfabMain" aria-label="Contactează-ne">
-        <svg class="zfab-icon-plus" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
-    <a class="zfab-option zfab-viber" href="viber://chat?number=%2B37369639506" target="_blank" rel="noopener" aria-label="Scrie-ne pe Viber">
-        <span class="zfab-label">Viber</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M12 2C6.48 2 2 6.02 2 11c0 2.8 1.44 5.3 3.7 6.94L5 22l4.3-2.02c.86.2 1.76.32 2.7.32 5.52 0 10-4.02 10-9s-4.48-9-10-9z"/></svg>
-    </a>
-    <a class="zfab-option zfab-instagram" href="https://www.instagram.com/zalmoxis_leather" target="_blank" rel="noopener" aria-label="Scrie-ne pe Instagram">
-        <span class="zfab-label">Instagram</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-    </a>
-</div>
-<script>
-(function(){
-    var wrap = document.getElementById('zfabWrap');
-    var main = document.getElementById('zfabMain');
-    if(!wrap || !main) return;
-    main.addEventListener('click', function(e){ e.stopPropagation(); wrap.classList.toggle('open'); });
-    document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) wrap.classList.remove('open'); });
-})();
-</script>
-
+<script src="script.js?v=20270101"></script>
 </body>
 </html>

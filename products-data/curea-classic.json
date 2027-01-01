@@ -1,7 +1,25 @@
 {
-  "title": "Curea clasica",
-  "price": "299 MDL",
+  "title": "Curea clasică",
+  "title_en": "Classic Belt",
+  "price": "550 MDL",
   "description": "Curea din piele naturală, lucrată manual pentru rezistență și stil minimalist.",
-  "mainImage": "image/curea1.png",
-  "colors": []
+  "description_en": "Natural leather belt, made by hand for strength and a minimalist look.",
+  "mainImage": "image/curea1.jpg",
+  "colors": [],
+  "variantLabel": "Alege lungimea",
+  "variantLabel_en": "Choose the length",
+  "variants": [
+    {
+      "name": "100 cm",
+      "price": "550 MDL"
+    },
+    {
+      "name": "110 cm",
+      "price": "570 MDL"
+    },
+    {
+      "name": "120 cm",
+      "price": "590 MDL"
+    }
+  ]
 }

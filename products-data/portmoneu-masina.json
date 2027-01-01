@@ -1,19 +1,27 @@
 {
   "title": "Portmoneu Auto",
+  "title_en": "Car Wallet",
   "price": "399 MDL",
   "description": "Portofel realizat manual din piele naturală full-grain. Design minimalist, cusut manual pentru durabilitate maximă.",
+  "description_en": "Handmade wallet in full-grain natural leather. Minimalist design, stitched by hand for maximum durability.",
   "mainImage": "image/portmoneu-masina-negru.jpg",
   "colors": [
     {
       "name": "Negru",
+      "name_en": "Black",
+      "hex": "#1f1c1b",
       "image": "image/portmoneu-masina-negru.jpg"
     },
     {
       "name": "Maro",
+      "name_en": "Brown",
+      "hex": "#5f3a26",
       "image": "image/portmoneu-masina-maro.jpg"
     },
     {
       "name": "Coniac",
+      "name_en": "Cognac",
+      "hex": "#b17540",
       "image": "image/portmoneu-masina-negru.jpg"
     }
   ]
