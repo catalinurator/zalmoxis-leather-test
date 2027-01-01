@@ -29,6 +29,11 @@
   "view360": {
     "model": "viewer360/modele/curea.glb",
     "sample": true,
-    "orbit": "-4deg 52deg 105%"
+    "orbit": "-4deg 52deg 105%",
+    "open": {
+      "orbit": "0deg 60deg 0.75m",
+      "shadow": false,
+      "label": "roll"
+    }
   }
 }

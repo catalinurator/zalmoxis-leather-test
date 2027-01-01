@@ -50,6 +50,9 @@ recolorează doar ilustrațiile.
   Portmoneul auto este același model în toate culorile: coperta vine din poza celui negru,
   interiorul din poza celui maro.
 - Un model cu o animație de o secundă numită `deschidere` (0 = închis, 1 = deschis) primește
-  automat butonul „Deschide produsul”.
+  automat butonul „Deschide produsul”, iar produsul se deschide și la atingere.
+  Opțional, `view360.open` spune cum se vede deschis: `orbit` (cu distanța în metri), `target`, `shadow: false` și
+  `label: "roll"` (butonul devine „Desfășoară cureaua”).
+  La portofelul mic și la rucsac interiorul este reconstituit; nu apare în nicio poză. La fel găurile curelei.
 - `vendor/model-viewer.min.js`: [model-viewer](https://github.com/google/model-viewer)
   4.4.0, licență Apache 2.0. Se descarcă doar când vizitatorul deschide un model 3D.

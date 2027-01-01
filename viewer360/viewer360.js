@@ -12,14 +12,16 @@ const MIN_FRAMES = 12; // sub acest număr rotirea „sare" și nu arată a 360�
 const TEXT = {
     ro: {
         open: "Vezi în 360°", openSample: "Vezi în 3D", close: "Închide", loading: "Se încarcă…",
-        left: "Rotește la stânga", right: "Rotește la dreapta", zoomIn: "Apropie", zoomOut: "Depărtează", unfold: "Deschide produsul", fold: "Închide produsul",
+        left: "Rotește la stânga", right: "Rotește la dreapta", zoomIn: "Apropie", zoomOut: "Depărtează", unfold: "Deschide produsul", fold: "Închide produsul", unroll: "Desfășoară cureaua", roll: "Rulează cureaua",
+        tap: "Atinge produsul ca să-l deschizi sau să-l închizi.", tapRoll: "Atinge cureaua ca s-o desfășori sau s-o rulezi.",
         hint: "Trage pentru a roti. Apropie cu două degete sau cu rotița mouse-ului.",
         sample: "Ilustrație 3D făcută după fotografie. Părțile care nu se văd în poză sunt orientative.",
         error: "Vizualizarea nu s-a putut încărca. Verifică internetul și încearcă din nou."
     },
     en: {
         open: "View in 360°", openSample: "View in 3D", close: "Close", loading: "Loading…",
-        left: "Rotate left", right: "Rotate right", zoomIn: "Zoom in", zoomOut: "Zoom out", unfold: "Open the product", fold: "Fold it closed",
+        left: "Rotate left", right: "Rotate right", zoomIn: "Zoom in", zoomOut: "Zoom out", unfold: "Open the product", fold: "Close the product", unroll: "Unroll the belt", roll: "Roll up the belt",
+        tap: "Tap the product to open or close it.", tapRoll: "Tap the belt to unroll it or roll it up.",
         hint: "Drag to rotate. Pinch or use the mouse wheel to zoom.",
         sample: "3D illustration based on the photo. Parts not visible in the photo are indicative.",
         error: "The view could not be loaded. Check your connection and try again."
@@ -207,32 +209,66 @@ function modelSpin(stage, cfg, title, color, onProgress) {
         mv.cameraOrbit = `${o.theta + dTheta}rad ${clamp(o.phi + dPhi, 0, Math.PI)}rad ${o.radius}m`;
     };
     // Un model cu animația „deschidere" (0 = închis, 1 = deschis) se poate deschide și închide.
-    const FOLD = "deschidere", start = attrs["camera-orbit"];
-    let raf = 0, fold = 0;
+    const FOLD = "deschidere", CENTER = "0m 0m 0m", opened = cfg.open || {};
+    let raf = 0, fold = 0, home = null, follow = false;
     const canFold = () => !!mv.availableAnimations?.includes(FOLD);
     mv.addEventListener("load", () => {
         if (!canFold()) return;
         mv.animationName = FOLD;
-        mv.cameraTarget = "0m 0m 0m"; // altfel produsul ar fugi din centru când se deschide
+        mv.cameraTarget = CENTER; // altfel produsul ar fugi din centru când se deschide
+        mv.maxCameraOrbit = "auto 180deg 600%"; // produsul deschis e mai mare
         mv.pause();
         mv.currentTime = 0;
         mv.jumpCameraToGoal();
+        home = mv.getCameraOrbit();
     });
+    // Camera merge odată cu produsul, dar cedează imediat dacă vizitatorul începe să rotească.
+    const stopFollow = () => { follow = false; };
+    mv.addEventListener("pointerdown", stopFollow, true);
+    mv.addEventListener("wheel", stopFollow, { capture: true, passive: true });
+    const rad = Math.PI / 180, height = (v) => parseFloat(String(v || CENTER).split(" ")[1]) || 0;
+    const openView = () => {
+        const [theta, phi, radius] = (opened.orbit || "").split(" ").map(parseFloat);
+        return radius ? { theta: theta * rad, phi: phi * rad, radius } : { theta: 0, phi: 82 * rad, radius: home.radius * 1.24 };
+    };
     const setFold = (open) => {
         cancelAnimationFrame(raf);
         const from = fold, to = open ? 0.999 : 0, t0 = performance.now(); // la 1 animația ar lua-o de la capăt
-        const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400;
-        mv.cameraOrbit = open ? "0deg 82deg 130%" : start;
+        const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1600;
+        const a = mv.getCameraOrbit(), b = open ? openView() : { ...home };
+        b.theta += Math.round((a.theta - b.theta) / (2 * Math.PI)) * 2 * Math.PI; // drumul cel mai scurt
+        const y0 = mv.getCameraTarget().y, y1 = open ? height(opened.target) : 0;
+        follow = true;
         const step = (now) => {
             const k = ms ? clamp((now - t0) / ms, 0, 1) : 1;
-            fold = from + (to - from) * (k * k * (3 - 2 * k));
+            const e = k * k * (3 - 2 * k), mix = (p, q) => p + (q - p) * e;
+            fold = mix(from, to);
             mv.currentTime = fold;
+            if (follow) {
+                mv.cameraOrbit = `${mix(a.theta, b.theta)}rad ${mix(a.phi, b.phi)}rad ${mix(a.radius, b.radius)}m`;
+                mv.cameraTarget = `0m ${mix(y0, y1)}m 0m`;
+            }
+            // Umbra are mărimea produsului închis; la cele care se întind mult ar apărea tăiată.
+            if (opened.shadow === false) mv.shadowIntensity = clamp(1 - fold * 3, 0, 1);
             if (k < 1) raf = requestAnimationFrame(step);
         };
         step(t0);
     };
+    // Atingere scurtă pe produs, cu un singur deget și fără tragere.
+    const onTap = (fn) => {
+        let down = null;
+        mv.addEventListener("pointerdown", (e) => { down = e.isPrimary && !e.button ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+        mv.addEventListener("pointerup", (e) => {
+            const d = down;
+            down = null;
+            if (!d || e.timeStamp - d.t > 400 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
+            // Degetul nu nimerește exact; acceptăm și o atingere foarte aproape de produs.
+            const near = [[0, 0], [18, 0], [-18, 0], [0, 18], [0, -18]];
+            if (near.some(([x, y]) => mv.positionAndNormalFromPoint(e.clientX + x, e.clientY + y))) fn();
+        }, true);
+    };
     return {
-        ready, canFold, setFold,
+        ready, canFold, setFold, onTap,
         rotate: (dir) => orbit(-dir * Math.PI / 8, 0),
         tilt: (dir) => orbit(0, -dir * Math.PI / 10),
         zoom: (dir) => mv.loaded && mv.zoom(dir * 3),
@@ -277,12 +313,16 @@ function openViewer(cfg, state) {
         () => {
             shown = true; status.textContent = "";
             if (!view.canFold?.()) return;
+            const roll = cfg.open?.label === "roll", names = roll ? [t.unroll, t.roll] : [t.unfold, t.fold];
             const btn = document.createElement("button");
             let open = false;
             btn.type = "button";
             btn.className = "v360-fold";
-            btn.textContent = t.unfold;
-            btn.addEventListener("click", () => { open = !open; btn.textContent = open ? t.fold : t.unfold; view.setFold(open); });
+            btn.textContent = names[0];
+            const toggle = () => { open = !open; btn.textContent = names[+open]; view.setFold(open); };
+            btn.addEventListener("click", toggle);
+            view.onTap(toggle);
+            $(".v360-hint").textContent = `${roll ? t.tapRoll : t.tap} ${t.hint}`;
             $(".v360-controls").before(btn);
         },
         (err) => { shown = true; status.textContent = t.error; console.error("viewer360:", err); }
@@ -320,7 +360,7 @@ function readConfig(raw) {
     if (frames.length) console.warn(`viewer360: sunt doar ${frames.length} poze; trebuie cel puțin ${MIN_FRAMES}.`);
     if (!raw.model) return null;
     // Unele culori pot avea modelul lor, făcut din fotografia ei.
-    return { model: raw.model, sample, base: raw.base, orbit: raw.orbit, models: list(raw.models, true) };
+    return { model: raw.model, sample, base: raw.base, orbit: raw.orbit, open: raw.open, models: list(raw.models, true) };
 }
 
 async function mount(slot) {
