@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=20270107">
+    <link rel="stylesheet" href="../style.css?v=20270112">
 </head>
 <body data-base="../" class="has-buybar">
 <a class="skip" href="#continut" data-en="Skip to content">Sari la conținut</a>
@@ -61,6 +61,7 @@
             <div class="info">
                 <h1 data-f="title">Portmoneu Auto</h1>
                 <p class="price"><span data-en="Price:">Preț:</span> <span data-f="price">399 MDL</span></p>
+                <p class="note sum" hidden></p>
                 <p class="desc" data-f="description">Portofel realizat manual din piele naturală full-grain. Design minimalist, cusut manual pentru durabilitate maximă.</p>
                 <fieldset class="colors variants" hidden><legend></legend><div class="row"></div></fieldset>
                 <fieldset class="colors" hidden>
@@ -69,18 +70,56 @@
                     <p class="picked-color" aria-live="polite"></p>
                     <p class="note" hidden data-en="The photo shows a different shade. We can send you photos of this colour on request.">Fotografia arată altă nuanță. Îți trimitem poze cu această culoare la cerere.</p>
                 </fieldset>
-                <div class="row buy">
+                <fieldset class="engrave" hidden>
+                    <legend><label for="engraveText" data-en="Initials or name on the leather">Inițiale sau nume pe piele</label></legend>
+                    <div class="entry"><input id="engraveText" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Ex.: A.M." data-en-placeholder="E.g. A.M." aria-describedby="engraveRule"><output class="cost" for="engraveText" aria-live="polite"></output></div>
+                    <div class="mini" hidden></div>
+                    <p class="note" id="engraveRule" data-ro="{gratis} litere gratuit, de la {dela} litere {taxa}." data-en="{gratis} letters free, {dela} or more {taxa}.">2 litere gratuit, de la 3 litere 50 MDL.</p>
+                    <p class="note plain" role="status" hidden data-en="We press letters without diacritics, so Ș becomes S and Ă becomes A.">Presăm litere fără diacritice, așa că Ș devine S, iar Ă devine A.</p>
+                    <p class="note terms" hidden data-ro="Previzualizare orientativă. Se lucrează în {executie}, iar produsele personalizate nu se returnează." data-en="Indicative preview. Made in {executie}; personalised products can't be returned.">Previzualizare orientativă. Se lucrează în 3-7 zile lucrătoare, iar produsele personalizate nu se returnează.</p>
+                </fieldset>
+                <div class="buy">
                     <button type="button" class="btn accent" data-order><span data-en="Quick order">Comandă rapidă</span></button>
-                    <button type="button" class="btn line" data-chat><span data-en="Chat with us">Discută pe chat</span></button>
+                    <p class="or" data-en="or order in a message, already written for you">sau comandă printr-un mesaj gata scris</p>
+                    <div class="ways">
+                        <a class="btn line" data-via="whatsapp" href="https://wa.me/37369639506" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+                        <a class="btn line" data-via="telegram" href="https://t.me/+37369639506" target="_blank" rel="noopener"><span>Telegram</span></a>
+                        <a class="btn line" data-via="instagram" href="https://ig.me/m/zalmoxis_leather" target="_blank" rel="noopener"><span>Instagram</span></a>
+                    </div>
                 </div>
                 <ul class="promises">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 9 15M20 4c-1 0-3 0-4 1L7.500 12.500l4 4L19 9c1-1 1-4 1-5ZM7.500 12.500C5 14 4 17 4 20c3 0 6-1 7.500-3.500"/></svg><span data-en="Fully handstitched">Cusut manual, integral</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span data-en="Delivery across Moldova, usually in 1-3 business days">Livrare în toată Moldova, de regulă în 1-3 zile lucrătoare</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/></svg><span data-en="14-day returns, unless personalised">Retur în 14 zile, fără personalizare</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg><span data-en="12-month warranty on manufacturing defects">Garanție 12 luni la defecte de fabricație</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span data-ro="Livrare în toată Moldova, de regulă în {livrare}" data-en="Delivery across Moldova, usually in {livrare}">Livrare în toată Moldova, de regulă în 1-3 zile lucrătoare</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/></svg><span data-ro="Retur în {retur}, fără personalizare" data-en="Returns within {retur}, unless personalised">Retur în 14 zile, fără personalizare</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg><span data-ro="Garanție {garantie} la defecte de fabricație" data-en="{garantie} warranty on manufacturing defects">Garanție 12 luni la defecte de fabricație</span></li>
                 </ul>
             </div>
         </div>
+    </div>
+</section>
+<section class="band soft">
+    <div class="wrap">
+        <h2 data-en="Delivery, warranty and returns">Livrare, garanție și retur</h2>
+        <div class="trio">
+            <div>
+                <h3 data-en="Delivery">Livrare</h3>
+                <p data-ro="Livrăm în toată Moldova, de regulă în {livrare} de la confirmarea comenzii. Produsele personalizate se lucrează înainte, în general în {executie}." data-en="We deliver across Moldova, usually within {livrare} of order confirmation. Personalised products are made first, generally in {executie}.">Livrăm în toată Moldova, de regulă în 1-3 zile lucrătoare de la confirmarea comenzii. Produsele personalizate se lucrează înainte, în general în 3-7 zile lucrătoare.</p>
+            </div>
+            <div>
+                <h3 data-en="Warranty">Garanție</h3>
+                <p data-ro="{garantie} de la achiziție pentru cusături și material, la defecte de fabricație. Patina și zgârieturile ușoare din purtare sunt firești și nu intră la garanție." data-en="{garantie} from purchase for stitching and materials, against manufacturing defects. Patina and light scratches from use are natural and aren't covered.">12 luni de la achiziție pentru cusături și material, la defecte de fabricație. Patina și zgârieturile ușoare din purtare sunt firești și nu intră la garanție.</p>
+            </div>
+            <div>
+                <h3 data-en="Returns">Retur</h3>
+                <p data-ro="Ai {retur} de la primire să returnezi produsul în starea inițială. Produsele personalizate sunt făcute special pentru tine și nu se pot returna." data-en="You have {retur} from delivery to return the product in its original condition. Personalised products are made just for you and can't be returned.">Ai 14 zile de la primire să returnezi produsul în starea inițială. Produsele personalizate sunt făcute special pentru tine și nu se pot returna.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="band" data-reviews="portmoneu-masina" hidden>
+    <div class="wrap">
+        <h2 data-en="What our customers say">Ce spun clienții</h2>
+        <div class="reviews"></div>
     </div>
 </section>
 <section class="band" hidden>
@@ -129,7 +168,7 @@
     <button type="button" class="btn accent small" data-order><span data-en="Order">Comandă</span></button>
 </div>
 
-<script src="../script.js?v=20270107"></script>
-<script type="module" src="../viewer360/viewer360.js"></script>
+<script src="../script.js?v=20270112"></script>
+<script type="module" src="../viewer360/viewer360.js?v=20270112"></script>
 </body>
 </html>

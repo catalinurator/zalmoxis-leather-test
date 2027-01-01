@@ -35,5 +35,20 @@
       "shadow": false,
       "label": "roll"
     }
+  },
+  "personalizare": {
+    "enabled": true,
+    "places": [
+      {
+        "image": "image/curea-previzualizare.jpg",
+        "onlyText": true,
+        "x": 590,
+        "y": 816,
+        "size": 74,
+        "max": 820,
+        "align": "center",
+        "tone": "dark"
+      }
+    ]
   }
 }
