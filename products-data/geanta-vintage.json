@@ -5,6 +5,11 @@
   "description": "Geantă tip rucsac din piele naturală, lucrată integral manual, cu buzunar frontal, buzunar lateral deschis și bretele ajustabile căptușite.",
   "description_en": "Backpack-style bag in natural leather, fully handmade, with a front pocket, an open side pocket and adjustable padded straps.",
   "mainImage": "image/geanta1.jpg",
+  "gallery": [
+    "image/geanta-detaliu-buzunar.jpg",
+    "image/geanta-detaliu-fermoar.jpg",
+    "image/geanta-detaliu-sus.jpg"
+  ],
   "colors": [
     {
       "name": "Coniac",

@@ -5,6 +5,11 @@
   "description": "Portofel realizat manual din piele naturală full-grain. Design minimalist, cusut manual pentru durabilitate maximă.",
   "description_en": "Handmade wallet in full-grain natural leather. Minimalist design, stitched by hand for maximum durability.",
   "mainImage": "image/portmoneu1.jpg",
+  "gallery": [
+    "image/portofel-detaliu-cusatura.jpg",
+    "image/portofel-detaliu-fata.jpg",
+    "image/portofel-detaliu-capsa.jpg"
+  ],
   "colors": [
     {
       "name": "Negru",
