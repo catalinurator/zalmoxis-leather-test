@@ -154,7 +154,7 @@ collections:
         format: "json"
         fields:
           - { label: "Număr WhatsApp", name: "whatsapp", widget: "string", required: false, hint: "Exemplu: 069123456. Gol = butonul nu apare." }
-          - { label: "Număr Viber", name: "viber", widget: "string", required: false, hint: "Exemplu: 069123456. Gol = butonul nu apare." }
+          - { label: "Telegram", name: "telegram", widget: "string", required: false, hint: "Nume de utilizator, de exemplu zalmoxis, sau număr de telefon. Numărul merge doar dacă are cont Telegram și poate fi găsit după număr. Gol = butonul nu apare." }
           - { label: "Cont Instagram", name: "instagram", widget: "string", required: false, hint: "Fără @. Gol = butonul nu apare." }
           - label: "Prețul personalizării"
             name: "personalizare"

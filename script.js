@@ -35,7 +35,7 @@
 
     /* ---------- Setări editate din /admin (site-data/setari.json); cele de aici apar doar până se încarcă fișierul ---------- */
     let settings = {
-        whatsapp: PHONE, viber: PHONE, instagram: 'zalmoxis_leather',
+        whatsapp: PHONE, telegram: 'Felicia0708', instagram: 'zalmoxis_leather',
         personalizare: { gratis: 2, taxa: '50 MDL', maxim: 16 },
         termene: {
             livrare: '1-3 zile lucrătoare', livrare_en: '1-3 business days', executie: '3-7 zile lucrătoare', executie_en: '3-7 business days',
@@ -44,6 +44,11 @@
     };
     /* Numerele pot fi scrise local (069…) sau internațional (+373…, 00373…). */
     const intl = (n) => String(n ?? '').replace(/\D/g, '').replace(/^00/, '').replace(/^0(?=\d{8}$)/, '373');
+    /* Telegram: nume de utilizator (cu sau fără @) ori număr de telefon. */
+    const telegram = (v) => {
+        const id = String(v ?? '').trim().replace(/^(https?:\/\/)?t\.me\//i, '').replace(/^@/, '');
+        return /^\+?[\d\s()-]+$/.test(id) ? '+' + intl(id) : encodeURIComponent(id);
+    };
     const freeLetters = () => Number(settings.personalizare.gratis) || 0;
     const fillIn = (text) => text.replace(/\{(\w+)\}/g, (all, key) => ({
         gratis: freeLetters(), dela: freeLetters() + 1, taxa: settings.personalizare.taxa
@@ -122,7 +127,7 @@
         <p data-en="Pick the app you already use.">Alege aplicația pe care o folosești deja.</p>
         <div class="channels"></div>`);
 
-    /* Canalele fără text precompletat sigur (Viber, Instagram): comanda se copiază, clientul doar o lipește. */
+    /* Canalele fără text precompletat sigur (Instagram): comanda se copiază, clientul doar o lipește. */
     const pasteDialog = dialog(`
         <h2></h2>
         <p class="how"></p>
@@ -176,8 +181,7 @@
     function channel(name, item) {
         const q = encodeURIComponent(orderText(item));
         if (name === 'whatsapp') return settings.whatsapp && `https://wa.me/${intl(settings.whatsapp)}?text=${q}`;
-        /* „draft” nu e documentat de Viber pentru numere personale; pe computer rămâne linkul simplu. */
-        if (name === 'viber') return settings.viber && `viber://chat?number=%2B${intl(settings.viber)}${onComputer() ? '' : `&draft=${q}`}`;
+        if (name === 'telegram') return settings.telegram && `https://t.me/${telegram(settings.telegram)}?text=${q}`;
         return settings.instagram && `https://ig.me/m/${encodeURIComponent(settings.instagram)}`;
     }
     /* Copierea trebuie să se termine înainte să se deschidă aplicația, de aceea întâi varianta sincronă. */
@@ -198,44 +202,34 @@
         try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
     }
     async function pasteHelp(name, item, href) {
-        const text = orderText(item), viber = name === 'viber';
+        const text = orderText(item);
         const copying = copy(text);
-        const app = viber ? 'Viber' : 'Instagram';
-        $('h2', pasteDialog).textContent = t(`Continuă în ${app}`, `Continue in ${app}`);
+        $('h2', pasteDialog).textContent = t('Continuă în Instagram', 'Continue in Instagram');
         $('.ordertext', pasteDialog).textContent = text;
         const open = $('a', pasteDialog), again = $('.again', pasteDialog);
-        open.innerHTML = `<span>${t('Deschide', 'Open')} ${app}</span>`;
+        open.innerHTML = `<span>${t('Deschide', 'Open')} Instagram</span>`;
         open.href = href;
-        if (viber) open.removeAttribute('target'); else open.target = '_blank';
         again.innerHTML = `<span>${t('Copiază din nou', 'Copy again')}</span>`;
         again.onclick = async () => { if (await copy(text)) again.firstChild.textContent = t('Copiat', 'Copied'); };
-        $('.else', pasteDialog).innerHTML = viber
-            ? `${t('Numărul nostru de Viber:', 'Our Viber number:')} <a href="tel:+${intl(settings.viber)}">+${intl(settings.viber)}</a>.`
-            : `${t('Nu se deschide conversația? Intră pe', "The chat doesn't open? Go to")} <a href="https://www.instagram.com/${encodeURIComponent(settings.instagram)}" target="_blank" rel="noopener">@${esc(settings.instagram)}</a> ${t('și apasă „Mesaj”.', 'and tap “Message”.')}`;
-        /* Pe computer browserul nu ne spune dacă aplicația lipsește, așa că arătăm de la început și calea prin telefon. */
-        const qr = $('.qr', pasteDialog), computer = onComputer();
+        $('.else', pasteDialog).innerHTML = `${t('Nu se deschide conversația? Intră pe', "The chat doesn't open? Go to")} <a href="https://www.instagram.com/${encodeURIComponent(settings.instagram)}" target="_blank" rel="noopener">@${esc(settings.instagram)}</a> ${t('și apasă „Mesaj”.', 'and tap “Message”.')}`;
+        /* Instagram nu garantează linkul direct pe computer, așa că arătăm și calea prin telefon. */
+        const qr = $('.qr', pasteDialog);
         qr.hidden = true;
-        if (computer) {
-            $('figcaption', qr).textContent = t(`Nu s-a deschis ${app}? Scanează codul cu telefonul. Comanda ta te așteaptă acolo, gata completată.`, `${app} didn't open? Scan the code with your phone. Your order will be there, already filled in.`);
+        if (onComputer()) {
+            $('figcaption', qr).textContent = t('Mai simplu pe telefon? Scanează codul. Comanda ta te așteaptă acolo, gata completată.', 'Easier on your phone? Scan the code. Your order will be there, already filled in.');
             drawQr($('div', qr), name, item).then(() => { qr.hidden = false; }).catch((err) => console.warn('Codul QR nu s-a încărcat:', err));
         }
         if (!pasteDialog.open) pasteDialog.showModal();
-        const copied = await copying;
-        $('.how', pasteDialog).textContent = copied && computer && viber
-            ? t('Dacă ai Viber pe acest computer, conversația se deschide singură. Comanda este copiată: lipește-o acolo și trimite.', 'If you have Viber on this computer, the chat opens by itself. Your order is copied: paste it there and send.')
-            : copied
-            ? viber
-                ? t('Comanda este copiată. Dacă nu apare singură în conversație, lipește-o și trimite.', "Your order is copied. If it isn't already in the chat, paste it and send.")
-                : t('Comanda este copiată. Lipește-o în conversație și trimite.', 'Your order is copied. Paste it into the chat and send.')
+        $('.how', pasteDialog).textContent = await copying
+            ? t('Comanda este copiată. Lipește-o în conversație și trimite.', 'Your order is copied. Paste it into the chat and send.')
             : t('Copiază textul de mai jos și lipește-l în conversație.', 'Copy the text below and paste it into the chat.');
     }
 
     function openChat(item = {}) {
         const rows = [
             ['WhatsApp', channel('whatsapp', item), ICON.chat, '', 'whatsapp'],
-            ['Viber', channel('viber', item), ICON.phone, '', 'viber'],
+            ['Telegram', channel('telegram', item), ICON.send, '', 'telegram'],
             ['Instagram', channel('instagram', item), ICON.camera, '@' + settings.instagram, 'instagram'],
-            ['Telegram', 'https://t.me/Felicia0708', ICON.send],
             ['TikTok', 'https://www.tiktok.com/@zalmoxis.leather', ICON.play, '@zalmoxis.leather'],
             [t('Telefon', 'Phone'), `tel:+${PHONE}`, ICON.phone, '+373 69 639 506']
         ].filter((r) => r[1]);
@@ -250,7 +244,7 @@
         if (!a) return;
         const item = a.itemData || pageItem(), name = a.dataset.via;
         a.href = channel(name, item);
-        if (name === 'whatsapp' || (name === 'instagram' && !item.title)) return;
+        if (name !== 'instagram' || !item.title) return;
         if (chatDialog.open) chatDialog.close();
         pasteHelp(name, item, a.href);
     });
