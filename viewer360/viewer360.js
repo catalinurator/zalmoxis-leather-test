@@ -12,14 +12,14 @@ const MIN_FRAMES = 12; // sub acest număr rotirea „sare" și nu arată a 360�
 const TEXT = {
     ro: {
         open: "Vezi în 360°", openSample: "Vezi în 3D", close: "Închide", loading: "Se încarcă…",
-        left: "Rotește la stânga", right: "Rotește la dreapta", zoomIn: "Apropie", zoomOut: "Depărtează",
+        left: "Rotește la stânga", right: "Rotește la dreapta", zoomIn: "Apropie", zoomOut: "Depărtează", unfold: "Deschide produsul", fold: "Închide produsul",
         hint: "Trage pentru a roti. Apropie cu două degete sau cu rotița mouse-ului.",
         sample: "Ilustrație 3D făcută după fotografie. Părțile care nu se văd în poză sunt orientative.",
         error: "Vizualizarea nu s-a putut încărca. Verifică internetul și încearcă din nou."
     },
     en: {
         open: "View in 360°", openSample: "View in 3D", close: "Close", loading: "Loading…",
-        left: "Rotate left", right: "Rotate right", zoomIn: "Zoom in", zoomOut: "Zoom out",
+        left: "Rotate left", right: "Rotate right", zoomIn: "Zoom in", zoomOut: "Zoom out", unfold: "Open the product", fold: "Fold it closed",
         hint: "Drag to rotate. Pinch or use the mouse wheel to zoom.",
         sample: "3D illustration based on the photo. Parts not visible in the photo are indicative.",
         error: "The view could not be loaded. Check your connection and try again."
@@ -206,12 +206,37 @@ function modelSpin(stage, cfg, title, color, onProgress) {
         const o = mv.getCameraOrbit();
         mv.cameraOrbit = `${o.theta + dTheta}rad ${clamp(o.phi + dPhi, 0, Math.PI)}rad ${o.radius}m`;
     };
+    // Un model cu animația „deschidere" (0 = închis, 1 = deschis) se poate deschide și închide.
+    const FOLD = "deschidere", start = attrs["camera-orbit"];
+    let raf = 0, fold = 0;
+    const canFold = () => !!mv.availableAnimations?.includes(FOLD);
+    mv.addEventListener("load", () => {
+        if (!canFold()) return;
+        mv.animationName = FOLD;
+        mv.cameraTarget = "0m 0m 0m"; // altfel produsul ar fugi din centru când se deschide
+        mv.pause();
+        mv.currentTime = 0;
+        mv.jumpCameraToGoal();
+    });
+    const setFold = (open) => {
+        cancelAnimationFrame(raf);
+        const from = fold, to = open ? 0.999 : 0, t0 = performance.now(); // la 1 animația ar lua-o de la capăt
+        const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400;
+        mv.cameraOrbit = open ? "0deg 82deg 130%" : start;
+        const step = (now) => {
+            const k = ms ? clamp((now - t0) / ms, 0, 1) : 1;
+            fold = from + (to - from) * (k * k * (3 - 2 * k));
+            mv.currentTime = fold;
+            if (k < 1) raf = requestAnimationFrame(step);
+        };
+        step(t0);
+    };
     return {
-        ready,
+        ready, canFold, setFold,
         rotate: (dir) => orbit(-dir * Math.PI / 8, 0),
         tilt: (dir) => orbit(0, -dir * Math.PI / 10),
         zoom: (dir) => mv.loaded && mv.zoom(dir * 3),
-        destroy: () => mv.remove()
+        destroy: () => { cancelAnimationFrame(raf); mv.remove(); }
     };
 }
 
@@ -249,7 +274,17 @@ function openViewer(cfg, state) {
     const progress = (p) => { if (!shown) status.textContent = `${t.loading} ${Math.round(p * 100)}%`; };
     const view = cfg.rows ? photoSpin(stage, cfg.rows, progress) : modelSpin(stage, cfg, title, state.color, progress);
     view.ready.then(
-        () => { shown = true; status.textContent = ""; },
+        () => {
+            shown = true; status.textContent = "";
+            if (!view.canFold?.()) return;
+            const btn = document.createElement("button");
+            let open = false;
+            btn.type = "button";
+            btn.className = "v360-fold";
+            btn.textContent = t.unfold;
+            btn.addEventListener("click", () => { open = !open; btn.textContent = open ? t.fold : t.unfold; view.setFold(open); });
+            $(".v360-controls").before(btn);
+        },
         (err) => { shown = true; status.textContent = t.error; console.error("viewer360:", err); }
     );
 
@@ -284,7 +319,7 @@ function readConfig(raw) {
     if (frames.length >= MIN_FRAMES) return { rows: top.length >= MIN_FRAMES ? [frames, top] : [frames], sample };
     if (frames.length) console.warn(`viewer360: sunt doar ${frames.length} poze; trebuie cel puțin ${MIN_FRAMES}.`);
     if (!raw.model) return null;
-    // Unele culori pot avea modelul lor, de exemplu portmoneul maro, fotografiat deschis.
+    // Unele culori pot avea modelul lor, făcut din fotografia ei.
     return { model: raw.model, sample, base: raw.base, orbit: raw.orbit, models: list(raw.models, true) };
 }
 

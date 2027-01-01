@@ -47,5 +47,9 @@ recolorează doar ilustrațiile.
 - `modele/*.glb`: ilustrații 3D modelate după pozele din `image/`, cu pozele folosite ca textură
   unde se poate. Părțile care nu apar în poze sunt reconstituite.
   Culorile fără poză proprie (`-coniac`, `portofel-minimalist-maro`) sunt variante recolorate.
+  Portmoneul auto este același model în toate culorile: coperta vine din poza celui negru,
+  interiorul din poza celui maro.
+- Un model cu o animație de o secundă numită `deschidere` (0 = închis, 1 = deschis) primește
+  automat butonul „Deschide produsul”.
 - `vendor/model-viewer.min.js`: [model-viewer](https://github.com/google/model-viewer)
   4.4.0, licență Apache 2.0. Se descarcă doar când vizitatorul deschide un model 3D.

@@ -32,8 +32,7 @@
     "models": [
       {
         "color": "Maro",
-        "model": "viewer360/modele/portmoneu-auto-maro.glb",
-        "orbit": "-12deg 80deg 105%"
+        "model": "viewer360/modele/portmoneu-auto-maro.glb"
       },
       {
         "color": "Coniac",
