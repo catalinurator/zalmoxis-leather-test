@@ -35,7 +35,7 @@
 
     /* ---------- Setări editate din /admin (site-data/setari.json); cele de aici apar doar până se încarcă fișierul ---------- */
     let settings = {
-        whatsapp: PHONE, telegram: 'Felicia0708', instagram: 'zalmoxis_leather',
+        whatsapp: PHONE, telegram: PHONE, instagram: 'zalmoxis_leather',
         personalizare: { gratis: 2, taxa: '50 MDL', maxim: 16 },
         termene: {
             livrare: '1-3 zile lucrătoare', livrare_en: '1-3 business days', executie: '3-7 zile lucrătoare', executie_en: '3-7 business days',
