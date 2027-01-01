@@ -24,5 +24,9 @@
       "hex": "#c9915a",
       "image": "image/geanta1.jpg"
     }
-  ]
+  ],
+  "view360": {
+    "model": "viewer360/modele/mostra-rucsac.glb",
+    "sample": true
+  }
 }

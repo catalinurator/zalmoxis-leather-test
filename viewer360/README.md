@@ -1,0 +1,46 @@
+# Vizualizare 3D / 360° pentru produse
+
+Butonul „Vezi în 360°” apare singur pe pagina unui produs care are material 360°.
+Un produs fără material nu arată butonul.
+
+## Cum adaugi material la un produs
+
+În `/admin` → Produse → produsul dorit → „Vizualizare 3D / 360°”, sau direct în
+`products-data/<produs>.json`:
+
+```json
+"view360": {
+  "frames": ["image/360/curea/01.jpg", "image/360/curea/02.jpg"],
+  "framesTop": ["image/360/curea/sus-01.jpg"],
+  "model": "viewer360/modele/curea.glb",
+  "sample": false
+}
+```
+
+- `frames`: poze reale de jur împrejur, în ordine. Minim 12, ideal 24. Produsul se
+  rotește în sensul acelor de ceasornic, privit de sus; dacă iese invers, inversează lista.
+- `framesTop` (opțional): același cerc fotografiat mai de sus. Trebuie tot minim 12 și
+  prima poză din același unghi ca prima din `frames`.
+- `model`: un fișier `.glb`, de exemplu o scanare făcută cu telefonul. Se folosește
+  doar dacă nu sunt destule poze.
+- `sample: true`: afișează permanent mesajul că este o mostră, nu produsul real.
+  Obligatoriu pentru orice model care nu provine din poze sau scanări ale produsului.
+
+Poze recomandate: JPG, circa 1200 px pe latura mare, sub 200 KB fiecare.
+
+## Cum se pune pe o pagină
+
+```html
+<div data-view360="curea-classic"></div>
+<script type="module" src="../viewer360/viewer360.js"></script>
+```
+
+Valoarea este numele fișierului din `products-data`, fără `.json`. Culorile butonului:
+`--v360-accent` și `--v360-accent-text`. Evenimentul `zalmoxis:color` (`detail.hex`)
+recolorează doar mostra.
+
+## Fișiere
+
+- `modele/mostra-rucsac.glb`: rucsac demonstrativ modelat de mână, nu o scanare.
+- `vendor/model-viewer.min.js`: [model-viewer](https://github.com/google/model-viewer)
+  4.4.0, licență Apache 2.0. Se descarcă doar când vizitatorul deschide un model 3D.

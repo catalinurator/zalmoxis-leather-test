@@ -48,6 +48,17 @@ collections:
           - { label: "Nume culoare (EN)", name: "name_en", widget: "string", required: false }
           - { label: "Nuanța butonului", name: "hex", widget: "color", required: false }
           - { label: "Imagine pentru această culoare", name: "image", widget: "image", required: false }
+      - label: "Vizualizare 3D / 360°"
+        name: "view360"
+        widget: "object"
+        collapsed: true
+        required: false
+        hint: "Completează fie pozele, fie modelul 3D. Dacă rămâne gol, butonul 360° nu apare pe site."
+        fields:
+          - { label: "Poze de jur împrejur, în ordine (minim 12, ideal 24)", name: "frames", widget: "list", required: false, field: { label: "Poză", name: "image", widget: "image" } }
+          - { label: "Poze de sus, în aceeași ordine (opțional)", name: "framesTop", widget: "list", required: false, field: { label: "Poză", name: "image", widget: "image" } }
+          - { label: "Model 3D (fișier .glb)", name: "model", widget: "file", required: false }
+          - { label: "Este doar o mostră (nu produsul real)", name: "sample", widget: "boolean", default: false, required: false }
 
   - name: "categories"
     label: "Pagini de categorie"
