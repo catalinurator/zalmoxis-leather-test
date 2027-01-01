@@ -1,26 +1,35 @@
 {
   "pageTitle": "Colecția de Portofele",
+  "pageTitle_en": "The Wallet Collection",
   "pageIntro": "Fiecare portofel este tăiat, asamblat și cusut manual din piele naturală premium. Durabilitate garantată pentru zeci de ani.",
+  "pageIntro_en": "Every wallet is cut, assembled and stitched by hand from premium natural leather. Made to last for decades.",
   "ctaText": "Comandă un model personalizat",
+  "ctaText_en": "Order a custom model",
   "items": [
     {
       "title": "Portofel Slim Cardholder",
+      "title_en": "Slim Cardholder Wallet",
       "price": "389 MDL",
       "description": "Ideal pentru 4-6 carduri și câteva bancnote pliate.",
+      "description_en": "Ideal for 4-6 cards and a few folded notes.",
       "image": "image/portmoneu1.jpg",
       "link": "products/portofel-minimalistic.html"
     },
     {
       "title": "Portofel Classic Bifold",
+      "title_en": "Classic Bifold Wallet",
       "price": "450 MDL",
       "description": "Spațiu generos pentru buletin, carduri și compartiment de bani.",
+      "description_en": "Generous space for ID, cards and a banknote compartment.",
       "image": "image/portmoneu-masina-negru.jpg",
       "link": "products/portmoneu-masina.html"
     },
     {
       "title": "Portofel Zipper Premium",
+      "title_en": "Premium Zipper Wallet",
       "price": "520 MDL",
       "description": "Închidere securizată cu fermoar YKK și compartiment monede.",
+      "description_en": "Secure YKK zip closure and a coin compartment.",
       "image": "image/portmoneu1.jpg",
       "link": "products/portofel-minimalistic.html"
     }

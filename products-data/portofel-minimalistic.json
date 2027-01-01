@@ -1,11 +1,33 @@
 {
   "title": "Portofel minimalist",
+  "title_en": "Minimalist Wallet",
   "price": "389 MDL",
   "description": "Portofel realizat manual din piele naturală full-grain. Design minimalist, cusut manual pentru durabilitate maximă.",
+  "description_en": "Handmade wallet in full-grain natural leather. Minimalist design, stitched by hand for maximum durability.",
   "mainImage": "image/portmoneu1.jpg",
+  "gallery": [
+    "image/portofel-detaliu-cusatura.jpg",
+    "image/portofel-detaliu-fata.jpg",
+    "image/portofel-detaliu-capsa.jpg"
+  ],
   "colors": [
-    { "name": "Negru", "image": "image/portmoneu1.jpg" },
-    { "name": "Maro", "image": "image/portmoneu1.jpg" },
-    { "name": "Coniac", "image": "image/portmoneu1.jpg" }
+    {
+      "name": "Negru",
+      "name_en": "Black",
+      "hex": "#1f1c1b",
+      "image": "image/portmoneu1.jpg"
+    },
+    {
+      "name": "Maro",
+      "name_en": "Brown",
+      "hex": "#5f3a26",
+      "image": "image/portmoneu1.jpg"
+    },
+    {
+      "name": "Coniac",
+      "name_en": "Cognac",
+      "hex": "#b17540",
+      "image": "image/portmoneu1.jpg"
+    }
   ]
 }

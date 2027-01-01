@@ -1,28 +1,37 @@
 {
   "pageTitle": "Genți & Accesorii",
+  "pageTitle_en": "Bags & Accessories",
   "pageIntro": "Design minimalist, asamblare meticuloasă și feronerie turnată. Obiecte de colecție care dezvoltă o patină superbă odată cu trecerea timpului.",
+  "pageIntro_en": "Minimalist design, meticulous assembly and cast hardware. Collectible pieces that develop a superb patina over time.",
   "ctaText": "Discută un proiect unicat",
+  "ctaText_en": "Discuss a one-off project",
   "items": [
     {
       "title": "Geantă Messenger Heritage",
+      "title_en": "Heritage Messenger Bag",
       "price": "1850 MDL",
       "description": "Compartiment spațios pentru laptop de 14\", documente și accesorii zilnice.",
+      "description_en": "Roomy compartment for a 14\" laptop, documents and daily accessories.",
       "image": "image/geanta1.jpg",
       "link": "products/geanta-vintage.html"
     },
     {
       "title": "Key Organizer din Piele",
+      "title_en": "Leather Key Organizer",
       "price": "180 MDL",
       "description": "Sistem inteligent care elimină zgomotul cheilor și îți protejează ecranul.",
-      "image": "image/geanta1.jpg",
-      "link": "products/geanta-vintage.html"
+      "description_en": "A clever system that stops keys jingling and protects your screen.",
+      "image": "",
+      "link": ""
     },
     {
       "title": "Tăviță de Birou (Valet Tray)",
+      "title_en": "Desk Tray (Valet Tray)",
       "price": "250 MDL",
       "description": "Perfectă pentru noptieră sau hol. Locul ideal unde să-ți lași ceasul și cheile.",
-      "image": "image/geanta1.jpg",
-      "link": "products/geanta-vintage.html"
+      "description_en": "Perfect for a nightstand or hallway. The ideal place for your watch and keys.",
+      "image": "",
+      "link": ""
     }
   ]
 }

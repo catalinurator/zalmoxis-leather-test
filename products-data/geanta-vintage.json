@@ -1,8 +1,33 @@
 {
-  "price": "1450 MDL",
-  "title_ro": "Geantă Vintage",
-  "description_ro": "Geantă tip rucsac din piele naturală, lucrată integral manual, cu buzunar frontal, buzunar lateral deschis și bretele ajustabile căptușite.",
+  "title": "Geantă Vintage",
   "title_en": "Vintage Bag",
+  "price": "1850 MDL",
+  "description": "Geantă tip rucsac din piele naturală, lucrată integral manual, cu buzunar frontal, buzunar lateral deschis și bretele ajustabile căptușite.",
   "description_en": "Backpack-style bag in natural leather, fully handmade, with a front pocket, an open side pocket and adjustable padded straps.",
-  "title": "Genți & Accesorii"
+  "mainImage": "image/geanta1.jpg",
+  "gallery": [
+    "image/geanta-detaliu-buzunar.jpg",
+    "image/geanta-detaliu-fermoar.jpg",
+    "image/geanta-detaliu-sus.jpg"
+  ],
+  "colors": [
+    {
+      "name": "Coniac",
+      "name_en": "Cognac",
+      "hex": "#b17540",
+      "image": "image/geanta1.jpg"
+    },
+    {
+      "name": "Ciocolatiu",
+      "name_en": "Chocolate",
+      "hex": "#7a4a28",
+      "image": "image/geanta1.jpg"
+    },
+    {
+      "name": "Whiskey",
+      "name_en": "Whiskey",
+      "hex": "#c9915a",
+      "image": "image/geanta1.jpg"
+    }
+  ]
 }

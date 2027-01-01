@@ -16,21 +16,38 @@ collections:
     create: false
     identifier_field: "title"
     fields:
-      - { label: "Titlu produs (RO)", name: "title", widget: "string", required: false, hint: "Folosit pentru: Portmoneu Auto, Portofel minimalist, Curea clasica" }
-      - { label: "Titlu produs (RO) — doar pentru Geantă Vintage", name: "title_ro", widget: "string", required: false }
-      - { label: "Titlu produs (EN) — doar pentru Geantă Vintage", name: "title_en", widget: "string", required: false }
+      - { label: "Titlu produs (RO)", name: "title", widget: "string" }
+      - { label: "Titlu produs (EN)", name: "title_en", widget: "string", required: false }
       - { label: "Preț", name: "price", widget: "string", hint: "Exemplu: 389 MDL" }
-      - { label: "Descriere (RO)", name: "description", widget: "text", required: false, hint: "Folosit pentru: Portmoneu Auto, Portofel minimalist, Curea clasica" }
-      - { label: "Descriere (RO) — doar pentru Geantă Vintage", name: "description_ro", widget: "text", required: false }
-      - { label: "Descriere (EN) — doar pentru Geantă Vintage", name: "description_en", widget: "text", required: false }
+      - { label: "Descriere (RO)", name: "description", widget: "text" }
+      - { label: "Descriere (EN)", name: "description_en", widget: "text", required: false }
       - { label: "Imagine principală", name: "mainImage", widget: "image", required: false }
+      - label: "Alte fotografii ale produsului"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: "Fotografie", name: "image", widget: "image" }
+      - { label: "Cum se numește alegerea (RO)", name: "variantLabel", widget: "string", required: false, hint: "Exemplu: Alege lungimea" }
+      - { label: "Cum se numește alegerea (EN)", name: "variantLabel_en", widget: "string", required: false, hint: "Exemplu: Choose the length" }
+      - label: "Variante (lungime, mărime…) și prețul fiecăreia"
+        name: "variants"
+        widget: "list"
+        required: false
+        summary: "{{fields.name}}: {{fields.price}}"
+        hint: "Se folosesc dacă modelul din pagina de categorie nu are variantele lui."
+        fields:
+          - { label: "Varianta (RO)", name: "name", widget: "string", hint: "Exemplu: 110 cm" }
+          - { label: "Varianta (EN)", name: "name_en", widget: "string", required: false }
+          - { label: "Preț", name: "price", widget: "string", required: false, hint: "Exemplu: 570 MDL. Gol = prețul de bază." }
       - label: "Culori disponibile"
         name: "colors"
         widget: "list"
         required: false
         fields:
-          - { label: "Nume culoare", name: "name", widget: "string" }
-          - { label: "Imagine pentru această culoare", name: "image", widget: "image" }
+          - { label: "Nume culoare (RO)", name: "name", widget: "string" }
+          - { label: "Nume culoare (EN)", name: "name_en", widget: "string", required: false }
+          - { label: "Nuanța butonului", name: "hex", widget: "color", required: false }
+          - { label: "Imagine pentru această culoare", name: "image", widget: "image", required: false }
 
   - name: "categories"
     label: "Pagini de categorie"
@@ -41,14 +58,31 @@ collections:
     identifier_field: "pageTitle"
     fields:
       - { label: "Titlu pagină", name: "pageTitle", widget: "string" }
+      - { label: "Titlu pagină (EN)", name: "pageTitle_en", widget: "string", required: false }
       - { label: "Text introductiv", name: "pageIntro", widget: "text" }
+      - { label: "Text introductiv (EN)", name: "pageIntro_en", widget: "text", required: false }
       - { label: "Text buton (ex: Comandă un model personalizat)", name: "ctaText", widget: "string" }
+      - { label: "Text buton (EN)", name: "ctaText_en", widget: "string", required: false }
       - label: "Produse afișate pe această pagină"
         name: "items"
         widget: "list"
         fields:
           - { label: "Titlu produs", name: "title", widget: "string" }
+          - { label: "Titlu produs (EN)", name: "title_en", widget: "string", required: false }
           - { label: "Preț", name: "price", widget: "string" }
           - { label: "Descriere scurtă", name: "description", widget: "text" }
-          - { label: "Imagine", name: "image", widget: "image" }
-          - { label: "Link către pagina produsului", name: "link", widget: "string", hint: "Exemplu: products/curea-classic.html" }
+          - { label: "Descriere scurtă (EN)", name: "description_en", widget: "text", required: false }
+          - { label: "Imagine", name: "image", widget: "image", required: false, hint: "Fără imagine, pe site apare „Fotografia urmează”" }
+          - { label: "Link către pagina produsului", name: "link", widget: "string", required: false, hint: "Exemplu: products/curea-classic.html. Fără link, clientul poate comanda direct din listă." }
+          - { label: "Cum se numește alegerea (RO)", name: "variantLabel", widget: "string", required: false, hint: "Exemplu: Alege lungimea" }
+          - { label: "Cum se numește alegerea (EN)", name: "variantLabel_en", widget: "string", required: false, hint: "Exemplu: Choose the length" }
+          - label: "Variante (lungime, mărime…) și prețul fiecăreia"
+            name: "variants"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}: {{fields.price}}"
+            hint: "Lasă gol dacă produsul are un singur preț. Dacă e gol, pagina produsului folosește variantele din „Produse”."
+            fields:
+              - { label: "Varianta (RO)", name: "name", widget: "string", hint: "Exemplu: 110 cm" }
+              - { label: "Varianta (EN)", name: "name_en", widget: "string", required: false }
+              - { label: "Preț", name: "price", widget: "string", required: false, hint: "Exemplu: 570 MDL. Gol = prețul de bază." }

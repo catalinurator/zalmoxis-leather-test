@@ -1,28 +1,85 @@
 {
   "pageTitle": "Colecția de Curele",
+  "pageTitle_en": "The Belt Collection",
   "pageIntro": "Realizate din fâșii solide de piele full-grain tăbăcită vegetal. O curea adevărată, robustă, finisată manual și creată să treacă testul timpului.",
+  "pageIntro_en": "Cut from solid strips of full-grain, vegetable-tanned leather. A real, sturdy belt, finished by hand and built to stand the test of time.",
   "ctaText": "Comandă pe măsura ta",
+  "ctaText_en": "Order made to measure",
   "items": [
     {
       "title": "Curea Classic Brown",
+      "title_en": "Classic Brown Belt",
       "price": "550 MDL",
       "description": "Lățime 4cm, ideală pentru blugi. Piele groasă de 4mm cu cataramă solidă.",
-      "image": "image/curea1.png",
-      "link": "products/curea-classic.html"
+      "description_en": "4 cm wide, ideal for jeans. Thick 4 mm leather with a solid buckle.",
+      "image": "image/curea1.jpg",
+      "link": "products/curea-classic.html",
+      "variantLabel": "Alege lungimea",
+      "variantLabel_en": "Choose the length",
+      "variants": [
+        {
+          "name": "100 cm",
+          "price": "550 MDL"
+        },
+        {
+          "name": "110 cm",
+          "price": "570 MDL"
+        },
+        {
+          "name": "120 cm",
+          "price": "590 MDL"
+        }
+      ]
     },
     {
       "title": "Curea Casual Black",
+      "title_en": "Casual Black Belt",
       "price": "550 MDL",
-      "description": "Nuanță intensă de negru, margini șlefuite la sânge și finisate cu ceară.",
-      "image": "image/curea1.png",
-      "link": "products/curea-classic.html"
+      "description": "Nuanță intensă de negru, margini șlefuite fin și finisate cu ceară.",
+      "description_en": "Deep black shade, finely sanded edges finished with wax.",
+      "image": "image/curea1.jpg",
+      "link": "products/curea-classic.html",
+      "variantLabel": "Alege lungimea",
+      "variantLabel_en": "Choose the length",
+      "variants": [
+        {
+          "name": "100 cm",
+          "price": "550 MDL"
+        },
+        {
+          "name": "110 cm",
+          "price": "570 MDL"
+        },
+        {
+          "name": "120 cm",
+          "price": "590 MDL"
+        }
+      ]
     },
     {
       "title": "Curea Elegant Dress",
+      "title_en": "Elegant Dress Belt",
       "price": "580 MDL",
       "description": "Lățime de 3.5cm, profil fin, ideală pentru costume și ținute office.",
-      "image": "image/curea1.png",
-      "link": "products/curea-classic.html"
+      "description_en": "3.5 cm wide, slim profile, ideal for suits and office wear.",
+      "image": "image/curea1.jpg",
+      "link": "products/curea-classic.html",
+      "variantLabel": "Alege lungimea",
+      "variantLabel_en": "Choose the length",
+      "variants": [
+        {
+          "name": "100 cm",
+          "price": "580 MDL"
+        },
+        {
+          "name": "110 cm",
+          "price": "600 MDL"
+        },
+        {
+          "name": "120 cm",
+          "price": "620 MDL"
+        }
+      ]
     }
   ]
 }
