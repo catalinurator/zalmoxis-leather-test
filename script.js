@@ -440,6 +440,8 @@
         }
         input.addEventListener('input', () => {
             const at = input.selectionStart, before = input.value;
+            if (plain(before) !== before.normalize('NFC')) $('.plain', panel).hidden = false;
+            else if (!before) $('.plain', panel).hidden = true;
             const clean = cleanText(before).slice(0, Number(settings.personalizare.maxim) || 16);
             if (clean !== before) { input.value = clean; const pos = Math.max(0, at - (before.length - clean.length)); input.setSelectionRange(pos, pos); }
             const next = lettersIn(clean) ? clean.trim() : '';
@@ -518,8 +520,9 @@
     }
 
     /* ---------- Text presat în piele ---------- */
-    const cleanText = (v) => v.normalize('NFC').replace(/[Şş]/g, 'Ș').replace(/[Ţţ]/g, 'Ț').toLocaleUpperCase('ro')
-        .replace(/[^\p{L}\p{N} .&'-]/gu, '').replace(/^ +/, '').replace(/ {2,}/g, ' ');
+    /* Literele de presat nu au diacritice, așa că Ă, Â, Î, Ș, Ț devin A, A, I, S, T. */
+    const plain = (v) => v.normalize('NFD').replace(/\p{M}/gu, '');
+    const cleanText = (v) => plain(v).toUpperCase().replace(/[^A-Z0-9 .&'-]/g, '').replace(/^ +/, '').replace(/ {2,}/g, ' ');
     /* Se numără doar literele și cifrele; punctele și spațiile sunt gratuite. */
     const lettersIn = (v) => (v.match(/[\p{L}\p{N}]/gu) || []).length;
     function plus(price, fee) {
