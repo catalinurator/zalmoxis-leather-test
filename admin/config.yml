@@ -58,7 +58,17 @@ collections:
           - { label: "Poze de jur împrejur, în ordine (minim 12, ideal 24)", name: "frames", widget: "list", required: false, field: { label: "Poză", name: "image", widget: "image" } }
           - { label: "Poze de sus, în aceeași ordine (opțional)", name: "framesTop", widget: "list", required: false, field: { label: "Poză", name: "image", widget: "image" } }
           - { label: "Model 3D (fișier .glb)", name: "model", widget: "file", required: false }
-          - { label: "Este doar o mostră (nu produsul real)", name: "sample", widget: "boolean", default: false, required: false }
+          - { label: "Este o ilustrație 3D făcută după poză (afișează nota explicativă)", name: "sample", widget: "boolean", default: false, required: false }
+          - { label: "Culoarea modelului 3D", name: "base", widget: "string", required: false, hint: "Cod de culoare, de exemplu #b17540. Doar pentru ilustrații." }
+          - { label: "Unghiul de pornire", name: "orbit", widget: "string", required: false, hint: "Exemplu: -30deg 75deg 105%" }
+          - label: "Model 3D separat pentru o anumită culoare"
+            name: "models"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Nume culoare (RO)", name: "color", widget: "string", hint: "Exact ca la „Culori disponibile”" }
+              - { label: "Model 3D (fișier .glb)", name: "model", widget: "file" }
+              - { label: "Unghiul de pornire", name: "orbit", widget: "string", required: false }
 
   - name: "categories"
     label: "Pagini de categorie"

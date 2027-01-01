@@ -24,5 +24,21 @@
       "hex": "#b17540",
       "image": "image/portmoneu-masina-negru.jpg"
     }
-  ]
+  ],
+  "view360": {
+    "model": "viewer360/modele/portmoneu-auto-negru.glb",
+    "sample": true,
+    "orbit": "-14deg 84deg 105%",
+    "models": [
+      {
+        "color": "Maro",
+        "model": "viewer360/modele/portmoneu-auto-maro.glb",
+        "orbit": "-12deg 80deg 105%"
+      },
+      {
+        "color": "Coniac",
+        "model": "viewer360/modele/portmoneu-auto-coniac.glb"
+      }
+    ]
+  }
 }

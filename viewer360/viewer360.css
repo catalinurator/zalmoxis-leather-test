@@ -17,10 +17,10 @@
 }
 .v360 {
     width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
-    box-sizing: border-box; background: #f3ece2; color: #2a1c16; overflow: hidden; font: 16px/1.4 inherit;
+    box-sizing: border-box; background: var(--v360-bg, #fbfaf8); color: #2a1c16; overflow: hidden; font: 16px/1.4 inherit;
 }
 .v360[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-.v360::backdrop { background: #f3ece2; }
+.v360::backdrop { background: var(--v360-bg, #fbfaf8); }
 .v360-top {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: max(10px, env(safe-area-inset-top)) 16px 6px;
@@ -50,7 +50,7 @@
 .v360-hint { margin: 0; font-size: 14px; text-align: center; }
 .v360-sample {
     margin: 0; padding: 9px 16px; border-radius: 12px; max-width: 60ch; box-sizing: border-box;
-    background: #2a1c16; color: #fff; font-size: 14px; text-align: center;
+    background: #f1ebe4; color: #2a1c16; font-size: 14px; text-align: center;
 }
 @media (max-height: 480px) { .v360-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .v360-open, .v360-open svg { transition: none; } }

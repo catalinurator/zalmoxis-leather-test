@@ -11,17 +11,17 @@ const MIN_FRAMES = 12; // sub acest număr rotirea „sare" și nu arată a 360�
 
 const TEXT = {
     ro: {
-        open: "Vezi în 360°", openSample: "Vezi mostra 3D", close: "Închide", loading: "Se încarcă…",
+        open: "Vezi în 360°", openSample: "Vezi în 3D", close: "Închide", loading: "Se încarcă…",
         left: "Rotește la stânga", right: "Rotește la dreapta", zoomIn: "Apropie", zoomOut: "Depărtează",
         hint: "Trage pentru a roti. Apropie cu două degete sau cu rotița mouse-ului.",
-        sample: "Mostră demonstrativă: model 3D orientativ, nu produsul real. Detaliile pot fi diferite.",
+        sample: "Ilustrație 3D făcută după fotografie. Părțile care nu se văd în poză sunt orientative.",
         error: "Vizualizarea nu s-a putut încărca. Verifică internetul și încearcă din nou."
     },
     en: {
-        open: "View in 360°", openSample: "View 3D sample", close: "Close", loading: "Loading…",
+        open: "View in 360°", openSample: "View in 3D", close: "Close", loading: "Loading…",
         left: "Rotate left", right: "Rotate right", zoomIn: "Zoom in", zoomOut: "Zoom out",
         hint: "Drag to rotate. Pinch or use the mouse wheel to zoom.",
-        sample: "Demo sample: an indicative 3D model, not the actual product. Details may differ.",
+        sample: "3D illustration based on the photo. Parts not visible in the photo are indicative.",
         error: "The view could not be loaded. Check your connection and try again."
     }
 };
@@ -171,22 +171,28 @@ function modelSpin(stage, cfg, title, color, onProgress) {
     const mv = document.createElement("model-viewer");
     const attrs = {
         alt: title, "camera-controls": "", "touch-action": "none", "interaction-prompt": "none",
-        "shadow-intensity": "1", "shadow-softness": "0.9", "tone-mapping": "neutral", "camera-orbit": "-30deg 75deg 105%",
+        "shadow-intensity": "1", "shadow-softness": "0.9", "tone-mapping": "neutral", "camera-orbit": cfg.orbit || "-30deg 75deg 105%",
         "min-camera-orbit": "auto 0deg auto", "max-camera-orbit": "auto 180deg 200%", "interpolation-decay": "90"
     };
     for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v);
     // Ținta implicită de panoramare blochează tragerea exact în centrul produsului; o înlocuim cu una „transparentă".
     mv.innerHTML = '<div slot="pan-target" style="pointer-events:none"></div>';
 
-    // Culoarea aleasă în pagină se aplică doar mostrei; o scanare reală rămâne cum a fost scanată.
+    // Culoarea aleasă în pagină recolorează doar ilustrațiile, pornind de la culoarea de bază a modelului.
+    const linear = (hex) => [1, 3, 5].map((i) => {
+        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v || "");
     const paint = (hex) => {
-        if (!cfg.sample || !mv.model || !/^#[0-9a-f]{6}$/i.test(hex || "")) return;
+        if (!cfg.sample || !isHex(cfg.base) || !isHex(hex) || hex.toLowerCase() === cfg.base.toLowerCase()) return;
+        const from = linear(cfg.base), to = linear(hex);
         for (const m of mv.model.materials) {
-            if (m.name === "leather") m.pbrMetallicRoughness.setBaseColorFactor(hex);
-            if (m.name === "leather-dark") {
-                const dark = "#" + hex.slice(1).match(/../g).map((c) => Math.round(parseInt(c, 16) * 0.82).toString(16).padStart(2, "0")).join("");
-                m.pbrMetallicRoughness.setBaseColorFactor(dark);
-            }
+            if (!m.name.startsWith("leather")) continue;
+            const pbr = m.pbrMetallicRoughness, old = pbr.baseColorFactor;
+            const next = to.map((c, i) => old[i] * c / from[i]);
+            const k = Math.min(1, 1 / next[0]);
+            pbr.setBaseColorFactor([...next.map((c) => Math.min(1, c * k)), old[3]]);
         }
     };
     mv.addEventListener("progress", (e) => onProgress(e.detail.totalProgress));
@@ -272,22 +278,25 @@ function openViewer(cfg, state) {
 
 function readConfig(raw) {
     if (!raw || typeof raw !== "object") return null;
-    const list = (v) => (Array.isArray(v) ? v : []).map((f) => (f && typeof f === "object" ? f.image : f)).filter(Boolean);
+    const list = (v, whole) => (Array.isArray(v) ? v : []).map((f) => (!whole && f && typeof f === "object" ? f.image : f)).filter(Boolean);
     const frames = list(raw.frames), top = list(raw.framesTop);
     const sample = raw.sample === true;
     if (frames.length >= MIN_FRAMES) return { rows: top.length >= MIN_FRAMES ? [frames, top] : [frames], sample };
     if (frames.length) console.warn(`viewer360: sunt doar ${frames.length} poze; trebuie cel puțin ${MIN_FRAMES}.`);
-    return raw.model ? { model: raw.model, sample } : null;
+    if (!raw.model) return null;
+    // Unele culori pot avea modelul lor, de exemplu portmoneul maro, fotografiat deschis.
+    return { model: raw.model, sample, base: raw.base, orbit: raw.orbit, models: list(raw.models, true) };
 }
 
 async function mount(slot) {
     const res = await fetch(new URL(`products-data/${encodeURIComponent(slot.dataset.view360)}.json`, ROOT));
     if (!res.ok) throw new Error(`products-data: ${res.status}`);
-    const cfg = readConfig((await res.json()).view360);
+    const data = await res.json();
+    const cfg = readConfig(data.view360);
     if (!cfg) return;
 
-    const state = { color: null };
-    window.addEventListener("zalmoxis:color", (e) => { state.color = e.detail?.hex || null; });
+    const state = { color: null, index: 0 };
+    window.addEventListener("zalmoxis:color", (e) => { state.color = e.detail?.hex || null; state.index = e.detail?.index ?? 0; });
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -297,7 +306,11 @@ async function mount(slot) {
     label();
     // Butoanele RO/EN ale site-ului salvează limba la click; recitim după ce au terminat.
     document.addEventListener("click", (e) => { if (e.target.closest?.("[data-lang]")) setTimeout(label); });
-    btn.addEventListener("click", () => openViewer(cfg, state));
+    btn.addEventListener("click", () => {
+        const name = data.colors?.[state.index]?.name;
+        const own = cfg.models?.find((m) => m.model && m.color === name);
+        openViewer(own ? { ...cfg, model: own.model, orbit: own.orbit || cfg.orbit, base: null } : cfg, state);
+    });
     slot.append(btn);
 }
 
